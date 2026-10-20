@@ -2,6 +2,18 @@
 
 The purpose of Lean-DiD is to help humans and agents reason together about research design. The researcher supplies the scientific question, intended effect and substantive causal argument. The agent explores possible designs, makes their premises explicit and performs the implementation work. A verifier supplies precise feedback about the formal claim being proposed.
 
+## Mathematics supplies the acceptance rule
+
+Lean separates proof construction from proof checking. A human, tactic or agent can propose a proof object; the kernel checks whether it establishes the formal statement under its definitions, premises and axioms. Trust in that checked derivation can therefore be assessed separately from confidence in the process that generated it. The researcher must still review the statement and its correspondence to the intended study. [Lean's proof-validation documentation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains these guarantees and boundaries.
+
+This makes Lean the engine of a **discriminator at scale**: an explicit formal rule for accepting candidate claims within supported contracts. The term describes verification against a proposition, rather than a learned score for scientific credibility. A demonstrated finite violation supports rejection. An unproved obligation, unsupported design family or compiler failure remains unresolved; failure to find a proof is not generally a proof of falsity.
+
+For the current finite contract, checked soundness and completeness results connect comparison enumeration to its eligibility predicate within the supplied pool. An agent can explore larger combinations of cohorts, dates and controls while reusing this acceptance rule. The simulation adds finite checks of identifying premises and exact effect recovery. General empirical identification, statistical-code conformance and inference require further contracts.
+
+This is a route from mathematical proof checking to research automation: let agents generate possibilities, require checkable justification for supported claims, and return the remaining scientific choices to the human. Increasing the number of candidates does not expand the scope of the certificate or establish that an accepted design is optimal.
+
+## The human–agent feedback loop
+
 This creates a practical feedback loop:
 
 ```mermaid

@@ -1,10 +1,28 @@
-# Lean-DiD: Helping researchers and AI agents construct checkable DiD designs
+# Lean-DiD: Mathematical verification for research agents
 
-The part of AI-assisted research that interests me most is how a verifier could improve the conversation between an agent and a researcher.
+I was at CESG in Vancouver this past weekend, and it was great. I came away impressed by the growth of the difference-in-differences literature and thinking about its increasing complexity.
 
-An agent can read a paper, propose comparisons, write code, and explore a large design space. A researcher brings the causal question, institutional knowledge, and judgment about identifying assumptions. A formal verifier can help connect their work by checking explicit obligations and giving the agent precise feedback to explain.
+We can construct increasingly sophisticated designs, with more choices about treatment timing, comparison groups, anticipation, and the effects we want to recover. Keeping those choices and their assumptions transparent becomes more demanding as designs grow. Transparency and verifiability need to scale alongside the methods.
 
-That is the philosophy behind Lean-DiD, a research prototype I am developing as a Codex skill. I want it to help automate difference-in-differences design while keeping the scientific choices visible.
+That experience sharpened the motivation behind Lean-DiD: bring tools from mathematical verification into the way researchers and AI agents construct and review DiD designs.
+
+Mathematics offers a model for trusting what AI agents produce: make their reasoning independently checkable.
+
+For readers new to it, **Lean is a proof assistant**: software for expressing mathematical statements and checking their proofs. It is also an open-source programming language. You specify the objects you are reasoning about, the assumptions you start from, and the conclusion you want to establish. A proof connects those premises to that conclusion using precise logical rules. [Lean's language reference](https://lean-lang.org/doc/reference/latest/) introduces the system.
+
+Think of it as a mathematical language with a strict referee. Its core proof checker, called the **kernel**, checks whether a supplied proof establishes the exact statement under its definitions, assumptions, and axioms. The same checking mechanism applies whether a human or an AI agent constructed the proof. The meaning of the statement and the premises still need review. [Lean's proof-validation documentation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains this guarantee and its boundaries.
+
+This is why Lean plays an important role in AI mathematics. It gives systems that generate mathematical arguments an environment in which attempts can be checked and revised. Verified outcomes can also guide learning. Google DeepMind's AlphaProof, for example, learns to construct proofs by interacting with Lean, and its completed proofs undergo a final verification step. The [AlphaProof research paper](https://www.nature.com/articles/s41586-025-09833-y) describes how this feedback supports both learning and proof search.
+
+That separation between generating a proposal and checking its justification is the foundation of Lean-DiD, a research prototype I am developing as a Codex skill. An agent can read a paper, propose comparisons, write code, and explore a large design space. Lean supplies a mathematical engine for checking the obligations we have formalized.
+
+**This is the role I see for Lean: the engine of a discriminator at scale.** By discriminator, I mean a formal acceptance rule for declared requirements. An agent generates candidate designs. The verifier distinguishes candidates that satisfy the encoded requirements from candidates with a demonstrated violation. Missing evidence or an unsuccessful proof attempt remains unresolved. The agent can use that feedback as it explores more complicated designs.
+
+The mathematical connection to DiD is direct. With an unaffected target baseline, a DiD contrast decomposes into the target effect, a difference in untreated outcome changes, and contamination from changes in the control's treatment effect. Equal untreated changes and unaffected control dates remove the additional terms. The contrast then equals the target effect. Lean can check this cancellation as a formal identity; our simulation also checks the relevant premises and recovery equalities for explicit finite potential outcomes.
+
+Trust therefore attaches to a particular checked claim under stated premises. The researcher still judges whether the formal statement captures the intended study and whether its causal assumptions are defensible. A certificate makes the agent's reasoning inspectable at that boundary; it does not certify every action or every line of statistical code the agent generates.
+
+This is also how a verifier can improve the conversation between an agent and a researcher. The human brings the causal question, institutional knowledge, and scientific judgment. The agent proposes, formalizes, and explains. Lean checks the supported mathematical obligations.
 
 The workflow starts with a human stating the target effect, population, and assumptions they are willing to defend. The agent translates these into a reviewable design and searches for comparison plans. The verifier checks the supported formal obligations. Its results return to the researcher as concrete decisions: this comparison meets the declared timing rule; this horizon lacks observation support; this proposed control enters its anticipation window.
 
@@ -16,7 +34,7 @@ Consider a cohort adopting in 2018, with an effect requested in 2019 and one per
 
 If the agent proposes a control adopting in 2020, the checker can reject its eligibility: that control is already inside its anticipation window in 2019. The useful response is an explanation of the conflict and the available choices. Another control might work; an earlier target date changes the scientific horizon; a shorter anticipation window requires substantive justification.
 
-This becomes more valuable as a design grows. Researchers may want several baselines, many cohorts, long event horizons, heterogeneous effects, and different observation windows. The agent can enumerate possibilities at a scale that is cumbersome to inspect manually. The verifier supplies explicit constraints throughout that exploration. More comparisons still require arguments about credibility, aggregation, and precision.
+This becomes more valuable as a design grows. Researchers may want several baselines, many cohorts, long event horizons, heterogeneous effects, and different observation windows. The current core has checked proofs that its enumeration returns eligible controls and includes every eligible control in the supplied finite pool. The same formal rule can therefore govern many candidate comparisons. This is the scaling mechanism: agents expand the search, while reusable mathematical checks constrain what the workflow accepts. More comparisons still require arguments about credibility, aggregation, and precision.
 
 I built a simulation to make this philosophy concrete. It contains 640 units, 16 cohorts, two strata, and 27 years. Treatment effects vary by cohort, duration, and a unit covariate. Outcomes can respond one period before adoption. Observation windows differ, with missing cohort-year observations.
 
@@ -40,8 +58,8 @@ The long-term interface is a research conversation: provide a paper, protocol, o
 
 This builds on a substantial methods literature. [Callaway and Sant’Anna](https://doi.org/10.1016/j.jeconom.2020.12.001) separate group-time effects from aggregation, while [Sun and Abraham](https://arxiv.org/abs/1804.05785) clarify contamination in conventional event-study coefficients. [Credible Answers](https://credible-answers.github.io/Which-Difference-in-Differences-estimator-should-I-use/) already provides valuable design-to-estimator guidance. Lean-DiD explores adding formal contracts and a verification loop to this ecosystem.
 
-The current core covers a specific binary, absorbing-treatment contract. Broader identification, aggregation, inference, and package-conformance results need further modules. As [Lean’s documentation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) emphasizes, a checked proof and a faithful formal statement remain separate questions.
+The current core covers a specific binary, absorbing-treatment contract. Broader identification, aggregation, inference, and package-conformance results need further modules. Each extension needs explicit definitions and results before its obligations can enter the verifier's acceptance rule.
 
 The [repository](https://github.com/vaguiarl/lean-did), [design documentation](https://github.com/vaguiarl/lean-did/blob/main/docs/design.md), and [project philosophy](https://github.com/vaguiarl/lean-did/blob/main/docs/philosophy.md) explain what is implemented and what remains to be built.
 
-I would welcome researchers contributing their complicated DiD protocols. Those designs can help us build a verifier that makes agents more useful to researchers and sophisticated comparisons easier to construct with explicit assumptions.
+I would welcome researchers contributing their complicated DiD protocols. The ambition is to give agents room to construct sophisticated designs while making their mathematical justification checkable and their scientific assumptions visible. Lean is the engine that can make this approach to research automation scale.
