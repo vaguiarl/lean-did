@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lean-DiD"
+  short_description: "Audit DiD designs with finite Lean checks"
+  default_prompt: "Use $lean-did to audit my DiD protocol, extract a traceable design declaration, and check supported comparisons with Lean."
+policy:
+  allow_implicit_invocation: true

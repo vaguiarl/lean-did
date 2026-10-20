@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "design_family": "binary_absorbing",
+  "anticipation": 0,
+  "cohorts": [
+    {
+      "id": "NJ",
+      "adoption": 1,
+      "observed": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "PA",
+      "adoption": null,
+      "observed": [
+        0,
+        2
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "cohort": "NJ",
+      "baseline": 0,
+      "period": 2
+    }
+  ],
+  "provenance": [
+    {
+      "paper": "Card and Krueger (1994)",
+      "url": "https://davidcard.berkeley.edu/papers/min-wage-ff-nj.pdf",
+      "encoding": "Coarse ordered dates: baseline survey 0, intervention 1, post survey 2. PA is declared untreated within the study window.",
+      "extraction_status": "human_or_agent_interpretation_unverified"
+    }
+  ],
+  "assumptions": [
+    {
+      "name": "no_anticipation",
+      "value": "a=0 declared, not established by Lean"
+    },
+    {
+      "name": "parallel_trends",
+      "status": "not_verified"
+    }
+  ]
+}

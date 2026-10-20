@@ -1,0 +1,43 @@
+{
+  "adoption_years": [
+    2006,
+    2009,
+    2012,
+    2015,
+    2018,
+    2021
+  ],
+  "anticipation_periods": 1,
+  "baseline_offsets": [
+    -2,
+    -3
+  ],
+  "cohorts_per_stratum": 8,
+  "dgp": {
+    "anticipation_effect": "6 + 2*adoption_index + stratum + baseline_covariate",
+    "common_stratum_trend": "2*d^2 + 5*d + 3*(d mod 4) + stratum*(3*d^2 + 2*d), d=year-2000",
+    "interference": "absent from individual outcome formula",
+    "pairing": "covariates and disturbances sum to zero within each complete 40-unit cohort-time cell",
+    "post_adoption_effect": "8 + 7*adoption_index + 5*stratum + 4*(h+1) + h^2 + (h+1)*baseline_covariate, h=year-adoption",
+    "pre_anticipation_effect": "0 for year < adoption-1; never-treated effect is always 0",
+    "untreated_outcome": "unit_fixed_effect + common_stratum_trend + paired_noise"
+  },
+  "name": "Complex finite-population staggered DiD demonstration",
+  "observation_exceptions": [
+    "2012 cohorts first observed in 2007",
+    "late never-treated cohorts first observed in 2014",
+    "2015 cohorts unobserved in 2019"
+  ],
+  "requested_horizons": [
+    0,
+    9
+  ],
+  "scope": "Finite constructed population and explicit within-stratum candidate pools; no sampling-inference or empirical causal-validity certificate.",
+  "seed": 20261020,
+  "strata": 2,
+  "units_per_cohort": 40,
+  "years": [
+    2000,
+    2026
+  ]
+}

@@ -1,0 +1,763 @@
+{
+  "as_of": "2026-10-20",
+  "scope": "Core staggered-adoption, heterogeneous-effect, covariate-adjusted, event-study, imputation, two-stage, efficient and stacked DiD literature; targeted primary-source review, not exhaustive.",
+  "references": [
+    {
+      "key": "abadie2005",
+      "name": "Abadie (2005)",
+      "title": "Semiparametric Difference-in-Differences Estimators",
+      "authors": [
+        "Alberto Abadie"
+      ],
+      "year": 2005,
+      "status": "published",
+      "publication": "Review of Economic Studies 72(1): 1–19",
+      "doi": "10.1111/0034-6527.00321",
+      "url": "https://academic.oup.com/restud/article-abstract/72/1/1/1581053",
+      "sources": [
+        "https://economics.mit.edu/sites/default/files/publications/Semiparametric.pdf"
+      ],
+      "note": "Establishes covariate-adjusted semiparametric DiD for the ATT when unconditional parallel trends is implausible. Provides the foundation for inverse-probability weighting.",
+      "estimand": "Average treatment effect on the treated (ATT)",
+      "assumptions": [
+        "Conditional parallel trends in untreated potential outcomes",
+        "Common support/overlap",
+        "Appropriate panel or repeated-cross-section sampling conditions"
+      ],
+      "relevance": "The design declaration must state conditioning variables and support requirements.",
+      "caveat": "Observed balance cannot establish conditional parallel trends."
+    },
+    {
+      "key": "santanna_zhao2020",
+      "name": "Sant’Anna and Zhao (2020)",
+      "title": "Doubly robust difference-in-differences estimators",
+      "authors": [
+        "Pedro H. C. Sant’Anna",
+        "Jun Zhao"
+      ],
+      "year": 2020,
+      "status": "published",
+      "publication": "Journal of Econometrics 219(1): 101–122",
+      "doi": "10.1016/j.jeconom.2020.06.003",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0304407620301901",
+      "sources": [
+        "https://psantanna.com/files/SantAnna_Zhao_DRDID.pdf"
+      ],
+      "note": "Derives doubly robust ATT estimators and efficiency bounds for panel and repeated cross-section DiD. Consistency can survive misspecification of one nuisance model; efficiency and valid inference require further conditions.",
+      "estimand": "Two-group, two-period ATT",
+      "assumptions": [
+        "Conditional parallel trends",
+        "No anticipation",
+        "Overlap",
+        "Repeated-cross-section stationarity when using that sampling model"
+      ],
+      "relevance": "Encode outcome-model versus propensity-model obligations separately from causal identification.",
+      "caveat": "Doubly robust does not protect against invalid parallel trends, lack of overlap, or compositional changes.",
+      "software": [
+        "DRDID (R)"
+      ]
+    },
+    {
+      "key": "chang2020",
+      "name": "Chang (2020)",
+      "title": "Double/debiased machine learning for difference-in-differences models",
+      "authors": [
+        "Neng-Chieh Chang"
+      ],
+      "year": 2020,
+      "status": "published",
+      "publication": "The Econometrics Journal 23(2): 177–191",
+      "doi": "10.1093/ectj/utaa001",
+      "url": "https://academic.oup.com/ectj/article-abstract/23/2/177/5722119",
+      "note": "Develops a Neyman-orthogonal DiD score that supports machine-learning estimation of nuisance functions, including high-dimensional controls.",
+      "estimand": "ATT in a covariate-adjusted DiD model",
+      "assumptions": [
+        "Conditional parallel trends and overlap",
+        "Nuisance estimation and sample-splitting regularity/rate conditions"
+      ],
+      "relevance": "Machine-learning backends need cross-fitting, nuisance-role and asymptotic-rate declarations.",
+      "caveat": "Choosing a learner cannot certify its unknown population convergence rate.",
+      "software": [
+        "DoubleML is a relevant backend; its exact score must be matched rather than equated automatically to this paper."
+      ]
+    },
+    {
+      "key": "dechaisemartin_dhaultfoeuille2020",
+      "name": "de Chaisemartin and D’Haultfœuille (2020)",
+      "title": "Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille"
+      ],
+      "year": 2020,
+      "status": "published",
+      "publication": "American Economic Review 110(9): 2964–2996",
+      "doi": "10.1257/aer.20181169",
+      "url": "https://pubs.aeaweb.org/doi/10.1257/aer.20181169",
+      "note": "Shows that standard TWFE coefficients can combine heterogeneous group-period effects with negative weights, including sign reversals. Proposes a heterogeneity-robust alternative.",
+      "estimand": "TWFE decomposition; alternative averages of switching effects",
+      "assumptions": [
+        "Identification restrictions vary by proposed estimator and treatment path"
+      ],
+      "relevance": "A static TWFE coefficient cannot automatically be labeled ATT under heterogeneous effects.",
+      "caveat": "A decomposition diagnoses the regression estimand, rather than verifying the substantive identifying assumptions."
+    },
+    {
+      "key": "goodmanbacon2021",
+      "name": "Goodman-Bacon (2021)",
+      "title": "Difference-in-differences with variation in treatment timing",
+      "authors": [
+        "Andrew Goodman-Bacon"
+      ],
+      "year": 2021,
+      "status": "published",
+      "publication": "Journal of Econometrics 225(2): 254–277",
+      "doi": "10.1016/j.jeconom.2021.03.014",
+      "url": "https://doi.org/10.1016/j.jeconom.2021.03.014",
+      "note": "Decomposes staggered binary-treatment TWFE into weighted two-by-two comparisons. Earlier-treated controls can introduce dynamic-treatment-effect contamination.",
+      "estimand": "The coefficient from the specified TWFE regression",
+      "assumptions": [
+        "Binary staggered adoption for the principal decomposition",
+        "Additional parallel-trends and treatment-effect restrictions for a causal interpretation"
+      ],
+      "relevance": "Explicit comparison-group eligibility is essential; merely having untreated observations somewhere is insufficient.",
+      "caveat": "Avoid the blanket claim that every TWFE specification is invalid; flexible specifications and special effect restrictions can be valid."
+    },
+    {
+      "key": "sun_abraham2021",
+      "name": "Sun and Abraham (2021)",
+      "title": "Estimating dynamic treatment effects in event studies with heterogeneous treatment effects",
+      "authors": [
+        "Liyang Sun",
+        "Sarah Abraham"
+      ],
+      "year": 2021,
+      "status": "published",
+      "publication": "Journal of Econometrics 225(2): 175–199",
+      "doi": "10.1016/j.jeconom.2020.09.006",
+      "url": "https://arxiv.org/abs/1804.05785",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/S030440762030378X"
+      ],
+      "note": "Shows that conventional lead/lag coefficients can mix effects from other relative periods and generate apparent pretrends under heterogeneity. Interaction-weighted cohort effects avoid this contamination.",
+      "estimand": "Cohort-specific average effects aggregated by relative time",
+      "assumptions": [
+        "Absorbing treatment",
+        "No anticipation",
+        "Appropriate cohort-comparison parallel trends",
+        "Valid never-treated or suitably restricted last-treated reference cohort"
+      ],
+      "relevance": "Cohort support, reference cohorts, event horizon and aggregation weights belong in the checked specification.",
+      "caveat": "A covariate added to a regression does not automatically establish the paper’s conditional analogue.",
+      "software": [
+        "fixest::sunab (R)"
+      ]
+    },
+    {
+      "key": "callaway_santanna2021",
+      "name": "Callaway and Sant’Anna (2021)",
+      "title": "Difference-in-Differences with multiple time periods",
+      "authors": [
+        "Brantly Callaway",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "year": 2021,
+      "status": "published",
+      "publication": "Journal of Econometrics 225(2): 200–230",
+      "doi": "10.1016/j.jeconom.2020.12.001",
+      "url": "https://doi.org/10.1016/j.jeconom.2020.12.001",
+      "sources": [
+        "https://pedrohcgs.github.io/files/Callaway_SantAnna_2020.pdf"
+      ],
+      "note": "Identifies group-time ATTs under staggered adoption with potentially conditional parallel trends, then aggregates them into interpretable summaries. Supports outcome regression, inverse weighting and doubly robust estimation.",
+      "estimand": "ATT(g,t), followed by explicit group/event/calendar/overall aggregation",
+      "assumptions": [
+        "Absorbing binary treatment",
+        "Limited anticipation or no anticipation",
+        "Comparison-specific conditional parallel trends",
+        "Overlap and sampling conditions"
+      ],
+      "relevance": "Separate identification of each group-time cell from aggregation, and record never-treated versus not-yet-treated controls.",
+      "caveat": "Different aggregation, event windows and composition produce different estimands even with identical cell estimates.",
+      "software": [
+        "did (R)",
+        "CSDID Python port linked by author; parity not audited"
+      ]
+    },
+    {
+      "key": "marcus_santanna2021",
+      "name": "Marcus and Sant’Anna (2021)",
+      "title": "The Role of Parallel Trends in Event Study Settings: An Application to Environmental Economics",
+      "authors": [
+        "Michelle Marcus",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "year": 2021,
+      "status": "published",
+      "publication": "Journal of the Association of Environmental and Resource Economists 8(2): 235–275",
+      "doi": "10.1086/711509",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/711509",
+      "note": "Compares distinct parallel-trends assumptions and their robustness–efficiency tradeoffs. Some assumptions imply observable pretrend restrictions; weaker post-treatment assumptions need not.",
+      "estimand": "Group-time ATTs and their aggregates",
+      "assumptions": [
+        "Different explicitly indexed versions of parallel trends",
+        "No anticipation and valid comparison support"
+      ],
+      "relevance": "Represent parallel trends by group pairs, conditioning set and time domain rather than a Boolean.",
+      "caveat": "A pretrend rejection can be a direct falsification of one formal assumption but only indirect placebo evidence for another."
+    },
+    {
+      "key": "borusyak_jaravel_spiess2024",
+      "name": "Borusyak, Jaravel and Spiess (2024)",
+      "title": "Revisiting Event-Study Designs: Robust and Efficient Estimation",
+      "authors": [
+        "Kirill Borusyak",
+        "Xavier Jaravel",
+        "Jann Spiess"
+      ],
+      "year": 2024,
+      "status": "published",
+      "publication": "Review of Economic Studies 91(6): 3253–3285",
+      "doi": "10.1093/restud/rdae007",
+      "url": "https://doi.org/10.1093/restud/rdae007",
+      "sources": [
+        "https://www.restud.com/wp-content/uploads/2024/01/main.pdf"
+      ],
+      "note": "Imputes untreated outcomes using untreated observations, then averages treated-observation residuals using target weights. Separates estimation, testing and efficiency claims.",
+      "estimand": "Prespecified weighted sums of heterogeneous treatment effects",
+      "assumptions": [
+        "Correct specified model for untreated outcomes/parallel trends",
+        "No anticipation",
+        "Estimability from untreated observations",
+        "Additional error restrictions for efficiency claims"
+      ],
+      "relevance": "Check that all requested effects can be imputed from an identified untreated model and that weights encode the target.",
+      "caveat": "Efficiency is relative to the specified statistical model; arbitrary late horizons without untreated support are not identified."
+    },
+    {
+      "key": "gardner_thakral_to_yap2026",
+      "name": "Gardner, Thakral, Tô and Yap (2026)",
+      "title": "Two-Stage Differences in Differences",
+      "authors": [
+        "John Gardner",
+        "Neil Thakral",
+        "Linh T. Tô",
+        "Luther Yap"
+      ],
+      "year": 2026,
+      "status": "working paper",
+      "publication": "Author manuscript, June 2026",
+      "version": "June 2026",
+      "url": "https://neilthakral.github.io/files/papers/2sdd.pdf",
+      "sources": [
+        "https://neilthakral.github.io/",
+        "https://www.bu.edu/econ/files/2024/07/two-stage-differences-in-differences.pdf"
+      ],
+      "note": "Estimates group/time effects using untreated observations, then estimates treatment effects from residualized outcomes, with GMM-based inference. June 2026 manuscript supersedes Gardner’s earlier solo versions.",
+      "estimand": "Overall ATT or dynamic/other effects determined by second-stage design",
+      "assumptions": [
+        "Parallel trends and no anticipation in the selected model",
+        "First-stage untreated support/rank",
+        "Appropriate sampling and inference conditions"
+      ],
+      "relevance": "Check both first-stage sample eligibility and second-stage target; account for estimated first-stage uncertainty.",
+      "caveat": "The older Gardner (2021/2022) paper and current four-author manuscript are different versions. Extension-specific assumptions require separate formalization.",
+      "software": [
+        "did2s (R)"
+      ]
+    },
+    {
+      "key": "wooldridge2025",
+      "name": "Wooldridge (2025)",
+      "title": "Two-way fixed effects, the two-way mundlak regression, and difference-in-differences estimators",
+      "authors": [
+        "Jeffrey M. Wooldridge"
+      ],
+      "year": 2025,
+      "status": "published",
+      "publication": "Empirical Economics 69: 2545–2587",
+      "doi": "10.1007/s00181-025-02807-z",
+      "url": "https://link.springer.com/article/10.1007/s00181-025-02807-z",
+      "note": "Establishes equivalences among flexible pooled OLS, extended TWFE and imputation under stated assumptions. Cohort/time/covariate interactions permit heterogeneous treatment effects.",
+      "estimand": "Cohort-time ATTs and specified aggregates",
+      "assumptions": [
+        "No anticipation",
+        "Parallel trends conditional on specified covariates",
+        "Appropriate flexible conditional-mean model and support"
+      ],
+      "relevance": "Validate regression saturation and covariate interactions, rather than rejecting every estimator bearing the TWFE name.",
+      "caveat": "Frequently cited as Wooldridge (2021); journal version was published August 27, 2025.",
+      "software": [
+        "etwfe (R)"
+      ]
+    },
+    {
+      "key": "roth_santanna2023_staggered",
+      "name": "Roth and Sant’Anna (2023)",
+      "title": "Efficient Estimation for Staggered Rollout Designs",
+      "authors": [
+        "Jonathan Roth",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "year": 2023,
+      "status": "published",
+      "publication": "Journal of Political Economy Microeconomics 1(4): 669–709",
+      "doi": "10.1086/726581",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/726581",
+      "sources": [
+        "https://psantanna.com/files/Roth_SantAnna_Staggered.pdf"
+      ],
+      "note": "Derives an efficient estimator within a class for staggered rollouts with as-good-as-random treatment timing, including t-based and permutation inference.",
+      "estimand": "Prespecified weighted averages of cohort-time causal effects",
+      "assumptions": [
+        "Treatment timing is as good as randomly assigned",
+        "Staggered absorbing rollout",
+        "Applicable no-anticipation and design-based regularity conditions"
+      ],
+      "relevance": "Random timing must be a distinct stronger design declaration; ordinary observational parallel trends alone does not license this route.",
+      "caveat": "Its efficiency result cannot be transferred to observational DiD designs without the stronger assignment assumption.",
+      "software": [
+        "staggered (R)"
+      ]
+    },
+    {
+      "key": "athey_imbens2022",
+      "name": "Athey and Imbens (2022)",
+      "title": "Design-based analysis in Difference-In-Differences settings with staggered adoption",
+      "authors": [
+        "Susan Athey",
+        "Guido W. Imbens"
+      ],
+      "year": 2022,
+      "status": "published",
+      "publication": "Journal of Econometrics 226(1): 62–79",
+      "doi": "10.1016/j.jeconom.2020.10.012",
+      "url": "https://www.nber.org/papers/w24963",
+      "note": "Studies treatment timing from a design-based perspective. Under randomized adoption dates, the standard DiD coefficient is unbiased for a particular weighted causal estimand and conventional variance is conservative.",
+      "estimand": "A design-induced weighted average causal effect",
+      "assumptions": [
+        "Random assignment of adoption date",
+        "Absorbing treatment and relevant potential-outcome restrictions"
+      ],
+      "relevance": "Record the source of uncertainty and the assignment mechanism; design-based and sampling-based guarantees are different.",
+      "caveat": "NBER page lists an early online publication year; journal volume/year is 2022. Its weighted target should not be casually renamed ATT."
+    },
+    {
+      "key": "wing_freedman_hollingsworth2024",
+      "name": "Wing, Freedman and Hollingsworth (2024)",
+      "title": "Stacked Difference-in-Differences",
+      "authors": [
+        "Coady Wing",
+        "Seth M. Freedman",
+        "Alex Hollingsworth"
+      ],
+      "year": 2024,
+      "status": "working paper",
+      "publication": "NBER Working Paper 32054, January 2024",
+      "doi": "10.3386/w32054",
+      "url": "https://www.nber.org/papers/w32054",
+      "sources": [
+        "https://www.sethmfreedman.com/research"
+      ],
+      "note": "Defines a composition-balanced trimmed aggregate ATT. Naive stacking can weight treated and control trends differently; corrective weights recover the intended aggregate.",
+      "estimand": "Trimmed aggregate ATT over an event window",
+      "assumptions": [
+        "Valid clean comparison subexperiments and their parallel trends",
+        "Balanced cohort eligibility across the target event window",
+        "Correct stacking/sample weights"
+      ],
+      "relevance": "A stacked dataset alone is insufficient; certify duplication weights, target cohort eligibility and event-window trimming.",
+      "caveat": "Trimming changes the target population. Author page still lists this as a working paper.",
+      "software": [
+        "Author R/Stata repository: https://github.com/hollina/stacked"
+      ]
+    },
+    {
+      "key": "dube_girardi_jorda_taylor2025",
+      "name": "Dube, Girardi, Jordà and Taylor (2025)",
+      "title": "A Local Projections Approach to Difference-in-Differences",
+      "authors": [
+        "Arindrajit Dube",
+        "Daniele Girardi",
+        "Òscar Jordà",
+        "Alan M. Taylor"
+      ],
+      "year": 2025,
+      "status": "published",
+      "publication": "Journal of Applied Econometrics 40(7): 741–758",
+      "doi": "10.1002/jae.70000",
+      "url": "https://www.nber.org/papers/w31184",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/jae.70000",
+        "https://github.com/danielegirardi/lpdid"
+      ],
+      "note": "Combines horizon-specific local projections with clean-control rules, flexible weighting and normalization. Extensions accommodate covariates and nonabsorbing treatments.",
+      "estimand": "Dynamic effects specified by clean-control sample and weighting scheme",
+      "assumptions": [
+        "Horizon-specific clean-control eligibility",
+        "Relevant parallel trends/no anticipation",
+        "Additional history restrictions for nonabsorbing designs"
+      ],
+      "relevance": "Validate controls separately at each horizon; treatment-path eligibility is part of identification.",
+      "caveat": "The author-supported implementation is Stata; any Python/R port needs an independent capability/parity audit.",
+      "software": [
+        "lpdid (author Stata command)"
+      ]
+    },
+    {
+      "key": "chen_santanna_xie2025",
+      "name": "Chen, Sant’Anna and Xie (2025)",
+      "title": "Efficient Difference-in-Differences and Event Study Estimators",
+      "authors": [
+        "Xiaohong Chen",
+        "Pedro H. C. Sant’Anna",
+        "Haitian Xie"
+      ],
+      "year": 2025,
+      "status": "working paper",
+      "publication": "Author manuscript June 21, 2025; arXiv:2506.17729",
+      "version": "Pinned author PDF: June 21, 2025",
+      "url": "https://psantanna.com/files/Efficient_DiD.pdf",
+      "sources": [
+        "https://arxiv.org/abs/2506.17729"
+      ],
+      "note": "Derives semiparametric efficient influence functions for multiperiod DiD and event studies, exploiting nonparametric overidentification and nonuniform weighting of pretreatment periods/comparison cohorts.",
+      "estimand": "ATT(g,t), event-time averages and specified aggregates",
+      "assumptions": [
+        "Short panel with random sampling",
+        "Absorbing binary treatment",
+        "Overlap and no anticipation",
+        "Explicit PT-Post versus stronger PT-All conditions"
+      ],
+      "relevance": "A current frontier for the theorem library: efficiency depends on exactly which parallel-trends restrictions are asserted.",
+      "caveat": "Author PDF is June 2025; arXiv HTML displayed an August 2026 internal date despite a v1 wrapper. Pin the PDF rather than silently merging versions. Software not verified."
+    },
+    {
+      "key": "santanna_xu2026",
+      "name": "Sant’Anna and Xu (2026)",
+      "title": "Difference-in-Differences with compositional changes",
+      "authors": [
+        "Pedro H. C. Sant’Anna",
+        "Qi Xu"
+      ],
+      "year": 2026,
+      "status": "published",
+      "publication": "Journal of Econometrics 253: 106147",
+      "doi": "10.1016/j.jeconom.2025.106147",
+      "url": "https://psantanna.com/files/DiD_CC.pdf",
+      "sources": [
+        "https://arxiv.org/abs/2304.13925"
+      ],
+      "note": "Develops ATT estimation and efficient inference allowing repeated-cross-section composition to change over time. Uses generalized treatment-by-period propensities and proposes a Hausman-type test of relevant compositional-change bias.",
+      "estimand": "ATT among treated units observed in the post period",
+      "assumptions": [
+        "Conditional parallel trends defined for the sampled populations",
+        "No anticipation",
+        "Strong overlap across treatment-by-period cells",
+        "Appropriate independent mixture sampling"
+      ],
+      "relevance": "Stationarity/composition is a separate contract; setting panel=FALSE does not eliminate this issue.",
+      "caveat": "Does not solve arbitrary endogenous sample selection. Published online November 19, 2025; journal issue year 2026. Software not verified."
+    },
+    {
+      "key": "roth2026_eventstudies",
+      "name": "Roth (2026)",
+      "title": "Interpreting event-studies from recent difference-in-differences methods",
+      "authors": [
+        "Jonathan Roth"
+      ],
+      "year": 2026,
+      "status": "published",
+      "publication": "Japanese Economic Review 77: 275–288",
+      "doi": "10.1007/s42973-026-00235-x",
+      "url": "https://link.springer.com/article/10.1007/s42973-026-00235-x",
+      "sources": [
+        "https://www.jonathandroth.com/assets/files/HetEventStudies.pdf"
+      ],
+      "note": "Shows modern-package default pre-treatment contrasts can differ from post-treatment contrasts and produce kinks/jumps under smooth trends. Discusses universal baselines and imputation pretrend attenuation.",
+      "estimand": "The exact pre/post event-study contrasts produced by each implementation",
+      "assumptions": [
+        "Interpretive algebra depends on the plotted contrasts and package version"
+      ],
+      "relevance": "Certify plot semantics, base periods, normalization and use of in-sample imputation for pretrends.",
+      "caveat": "Package comparison used versions installed October 31, 2025; dCDH software had already changed after the original 2024 draft."
+    },
+    {
+      "key": "baker_callaway_cunningham_goodmanbacon_santanna2026",
+      "name": "Baker et al. (2026)",
+      "title": "Difference-in-Differences Designs: A Practitioner’s Guide",
+      "authors": [
+        "Andrew Baker",
+        "Brantly Callaway",
+        "Scott Cunningham",
+        "Andrew Goodman-Bacon",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "year": 2026,
+      "status": "published survey/guide",
+      "publication": "Journal of Economic Literature 64(2): 498–557",
+      "doi": "10.1257/jel.20251650",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/jel.20251650",
+      "sources": [
+        "https://psantanna.com/files/DiD_JEL.pdf"
+      ],
+      "note": "Provides an organizing framework for moving beyond canonical two-by-two DiD, covering covariates, weights, multiple periods and staggered treatments.",
+      "estimand": "Design-specific; useful taxonomy rather than a single estimator",
+      "assumptions": [
+        "Design-specific assumptions must be stated before choosing an estimator"
+      ],
+      "relevance": "Best current organizing source for a design-to-estimator contract and user questionnaire.",
+      "caveat": "A review/guide is an index into original results; theorem formalizations should cite each original identification theorem."
+    },
+    {
+      "key": "roth_santanna_bilinski_poe2023",
+      "name": "Roth et al. (2023)",
+      "title": "What’s trending in difference-in-differences? A synthesis of the recent econometrics literature",
+      "authors": [
+        "Jonathan Roth",
+        "Pedro H. C. Sant’Anna",
+        "Alyssa Bilinski",
+        "John Poe"
+      ],
+      "year": 2023,
+      "status": "published survey",
+      "publication": "Journal of Econometrics 235(2): 2218–2244",
+      "doi": "10.1016/j.jeconom.2023.03.008",
+      "url": "https://www.jonathandroth.com/assets/files/DiD_Review_Paper.pdf",
+      "sources": [
+        "https://psantanna.com/research/"
+      ],
+      "note": "Synthesizes treatment-effect heterogeneity, assumptions, inference and parallel-trends diagnostics. Useful baseline taxonomy for the modern DiD literature.",
+      "estimand": "Multiple designs and targets reviewed",
+      "assumptions": [
+        "Varies by reviewed design"
+      ],
+      "relevance": "Use as a coverage checklist while updating with verified 2024–2026 results.",
+      "caveat": "It cannot represent the 2026 frontier alone; obtain precise assumptions from original sources."
+    },
+    {
+      "key": "caetano_callaway2026_covariates",
+      "name": "Caetano and Callaway (2026)",
+      "title": "Difference-in-Differences when Parallel Trends Holds Conditional on Covariates",
+      "authors": [
+        "Carolina Caetano",
+        "Brantly Callaway"
+      ],
+      "year": 2026,
+      "status": "working paper; author site lists conditionally accepted, journal unspecified",
+      "publication": "arXiv:2406.15288v3, June 1, 2026",
+      "version": "v3, June 1, 2026; author-linked PDF dated March 21, 2026",
+      "url": "https://arxiv.org/abs/2406.15288v3",
+      "sources": [
+        "https://bcallaway11.github.io/research/",
+        "https://bcallaway11.github.io/files/DID-Covariates/Caetano_Callaway_2026.pdf"
+      ],
+      "note": "Studies conditional parallel trends with time-varying and time-invariant covariates. Fixed-effect transformations can control changes while discarding relevant covariate levels, creating hidden linearity bias even in two-period designs. Proposes diagnostics and alternative adjustment estimators.",
+      "estimand": "ATT and staggered group-time ATTs under the stated conditional design",
+      "assumptions": [
+        "Conditional parallel trends with the declared covariate history/levels",
+        "Appropriate overlap and no anticipation",
+        "Covariates must satisfy the conditions of the selected identification strategy"
+      ],
+      "relevance": "Represent covariate timing and transformations explicitly; matching a variable name is insufficient to match a conditioning assumption.",
+      "caveat": "Replaces part of the 2022 four-author time-varying-covariates ancestor; do not count that ancestor as an independent current method. Journal publication was not verified.",
+      "software": [
+        "ptetools (R), as stated in author manuscript",
+        "twfeweights (R diagnostics)"
+      ]
+    },
+    {
+      "key": "wooldridge2023_nonlinear",
+      "name": "Wooldridge (2023)",
+      "title": "Simple approaches to nonlinear difference-in-differences with panel data",
+      "authors": [
+        "Jeffrey M. Wooldridge"
+      ],
+      "year": 2023,
+      "status": "published",
+      "publication": "The Econometrics Journal 26(3): C31–C66",
+      "doi": "10.1093/ectj/utad016",
+      "url": "https://academic.oup.com/ectj/article/26/3/C31/7250479",
+      "note": "Identifies cohort-time ATTs under an index version of parallel trends and estimates them with pooled QMLE. Leading cases are logit for binary/fractional outcomes and an exponential conditional mean with Poisson QMLE.",
+      "estimand": "Cohort-calendar-time ATTs on the response scale and their specified aggregates",
+      "assumptions": [
+        "No anticipation",
+        "Parallel trends for a known strictly increasing transformation of the conditional mean",
+        "Correct relevant conditional-mean specification",
+        "Sampling/support and QMLE regularity conditions"
+      ],
+      "relevance": "Distinguish outcome-level parallel trends from transformed-conditional-mean parallel trends; compute marginal counterfactual contrasts rather than treating a logit/Poisson interaction coefficient as ATT.",
+      "caveat": "Outcome support alone does not justify nonlinear parallel trends. Canonical-link imputation/pooling equivalences are model-specific.",
+      "software": [
+        "etwfe (R), family parameter, paired with emfx"
+      ]
+    }
+  ],
+  "software": [
+    {
+      "key": "did_r",
+      "name": "did (R)",
+      "url": "https://bcallaway11.github.io/did/reference/att_gt.html",
+      "other_sources": [
+        "https://bcallaway11.github.io/did/reference/aggte.html"
+      ],
+      "verified": "Official current documentation viewed 2026-10-20; release version not pinned",
+      "supports": [
+        "ATT(g,t)",
+        "Panel and repeated cross sections",
+        "Never-treated or not-yet-treated controls",
+        "Anticipation window",
+        "DR/IPW/outcome-regression methods",
+        "Group/dynamic/calendar/simple aggregation"
+      ],
+      "contract_fields": [
+        "control_group",
+        "anticipation",
+        "base_period",
+        "allow_unbalanced_panel",
+        "xformla",
+        "weightsname",
+        "fix_weights",
+        "clustervars",
+        "aggregation type",
+        "balance_e",
+        "min_e/max_e"
+      ],
+      "pitfalls": [
+        "Default balancing drops incomplete-panel units.",
+        "Varying and universal baselines have identical post effects but distinct pre-period contrasts.",
+        "Time-varying covariate semantics differ for balanced versus unbalanced/repeated-cross-section paths.",
+        "Aggregation changes the target; event balancing changes cohort composition."
+      ]
+    },
+    {
+      "key": "drdid_r",
+      "name": "DRDID (R)",
+      "url": "https://psantanna.com/DRDID/",
+      "verified": "Official documentation",
+      "supports": [
+        "Two-group/two-period panel and repeated-cross-section DR DiD",
+        "IPW and outcome-regression alternatives"
+      ],
+      "pitfalls": [
+        "Repeated-cross-section causal/sampling contract must be checked; DR is not protection against invalid identifying assumptions."
+      ]
+    },
+    {
+      "key": "sunab_r",
+      "name": "fixest::sunab (R)",
+      "url": "https://lrberge.github.io/fixest/reference/sunab.html",
+      "verified": "Official documentation displayed fixest 0.14.2",
+      "supports": [
+        "Sun–Abraham cohort-by-relative-time interactions",
+        "Dynamic and overall aggregation",
+        "Reference-period/cohort and binning options"
+      ],
+      "pitfalls": [
+        "If calendar periods are used, a cohort outside the observed period range can be interpreted as never-treated, including an actually always-treated cohort.",
+        "Never-treated and always-treated encoding and event binning require explicit checks."
+      ]
+    },
+    {
+      "key": "did2s_r",
+      "name": "did2s (R)",
+      "url": "https://kylebutts.github.io/did2s/",
+      "other_sources": [
+        "https://journal.r-project.org/articles/RJ-2022-048/"
+      ],
+      "verified": "Official package documentation and R Journal article",
+      "supports": [
+        "Untreated first-stage residualization",
+        "Static/dynamic second stages",
+        "Clustered inference",
+        "Anticipation adjustment"
+      ],
+      "pitfalls": [
+        "Treatment variable must mark observations excluded from the untreated first stage.",
+        "First-stage formula must exclude treatment variables.",
+        "Pretrend plots can attenuate in-sample residuals; see Roth (2026)."
+      ]
+    },
+    {
+      "key": "etwfe_r",
+      "name": "etwfe (R)",
+      "url": "https://grantmcdermott.com/etwfe/",
+      "verified": "Official package documentation",
+      "supports": [
+        "Saturated cohort-by-time effects",
+        "Flexible covariate interactions",
+        "Marginal-effect aggregation via emfx",
+        "Nonlinear logit/Poisson families through fixest::feglm, with response-scale effects via emfx"
+      ],
+      "pitfalls": [
+        "Exact control-group/model options and marginal-effect target need to be saved.",
+        "Official site links a Python port, but parity was not audited.",
+        "Nonlinear family changes the conditional-mean/link contract; non-NULL family forces ivar=NULL in current official docs."
+      ],
+      "other_sources": [
+        "https://grantmcdermott.com/etwfe/reference/etwfe.html"
+      ]
+    },
+    {
+      "key": "staggered_r",
+      "name": "staggered (R)",
+      "url": "https://github.com/jonathandroth/staggered",
+      "other_sources": [
+        "https://search.r-project.org/CRAN/refmans/staggered/html/staggered.html"
+      ],
+      "verified": "Author repository and CRAN reference",
+      "supports": [
+        "Roth–Sant’Anna efficient staggered-rollout estimator"
+      ],
+      "pitfalls": [
+        "Requires the stronger as-good-as-random timing design, rather than ordinary observational parallel trends alone."
+      ]
+    },
+    {
+      "key": "ptetools_r",
+      "name": "ptetools and twfeweights (R)",
+      "url": "https://bcallaway11.github.io/ptetools/",
+      "other_sources": [
+        "https://github.com/bcallaway11/twfeweights"
+      ],
+      "verified": "Official documentation; Caetano–Callaway author PDF explicitly identifies both packages",
+      "supports": [
+        "Reusable group-time subsetting/estimation/aggregation infrastructure",
+        "Conditional-covariate estimators as referenced by author manuscript",
+        "TWFE/AIPW covariate-weight diagnostics"
+      ],
+      "pitfalls": [
+        "Exact paper-specific function signature and version still need audit.",
+        "Generic infrastructure does not establish a particular identification strategy; official docs recommend did for ordinary Callaway–Sant’Anna DiD."
+      ]
+    }
+  ],
+  "frontier_candidates": [
+    {
+      "key": "uhr_moura2026",
+      "title": "Doubly robust local projections difference-in-differences",
+      "authors": [
+        "Daniel de Abreu Pereira Uhr",
+        "Guilherme Valle Moura"
+      ],
+      "year": 2026,
+      "status": "arXiv preprint v1, April 29, 2026",
+      "url": "https://arxiv.org/abs/2604.27035",
+      "note": "Abstract verified only. Extends LP-DiD for staggered absorbing treatment, preserving the local-stack ATT with outcome/propensity double robustness. Requires full theorem and implementation audit before routing."
+    }
+  ],
+  "strongest_findings": [
+    "There is no single Boolean parallel_trends: group pairs, conditioning variables and pre/post time domains determine admissible comparisons and efficiency.",
+    "Identical numerical estimates can have distinct targets or inference justifications; proof contracts must separate identification, estimation, aggregation, diagnostics and uncertainty.",
+    "Defaults are causal choices: anticipation, control cohorts, panel balancing, sampling weights, event horizon, base periods and cohort composition require explicit saved declarations.",
+    "Modern methods do not make parallel trends empirically provable; Lean can certify conditional implications and finite structural checks.",
+    "Recent 2025–2026 literature materially updates both metadata and substantive coverage: efficient multiperiod estimation, compositional changes and plot semantics."
+  ],
+  "evidence_gaps": [
+    "Not an exhaustive bibliography; nonabsorbing, continuous/multiple treatments, interference, DDD, sensitivity, small-cluster inference and attrition belong in additional review branches.",
+    "Package capabilities were read from official docs but no numerical parity or source-code audit was performed.",
+    "Asymptotic estimator regularity and theorem details need paper-by-paper extraction before Lean implementation.",
+    "No existing package release was installed or pinned.",
+    "Frontier working papers require explicit status/version flags and should not automatically enter a stable validated registry."
+  ]
+}

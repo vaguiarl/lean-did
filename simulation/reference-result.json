@@ -1,0 +1,139 @@
+{
+  "candidate_comparisons": 1728,
+  "clean_comparisons": 584,
+  "cohorts": 16,
+  "description": "Recorded successful reference run; timing and platform are machine-specific. Re-run the generator for a new auditable bundle.",
+  "distinct_supported_cohort_period_effects": 108,
+  "files_sha256": {
+    "FinitePopulation.lean": "8ded49208f60e3af735f8f237a9f0b4943fe03a0bd472983acbbfcd5d5d1320c",
+    "clean-comparisons.csv": "222986f253bba9529eb5aeb3aad98add34b873f249ee959b12833f15c5610d99",
+    "design-stratum-0.json": "91ec84d2c02da44fc2c414893c3ea5b910c950692843bd4c19dca36b96c1d3e5",
+    "design-stratum-1.json": "d5183f8e289cba6adfeceb8ef2eac4a979f75d5fad675ed431d02335d45b0397",
+    "manifest.json": "3f4d8571ab5eead6dba5622613f5c867529dfb0afe161d79fcec5cbe64ecec4d",
+    "microdata.csv": "d077827490ff304a4753ca1435e084fe3b15e88d07658d825bfccda67e82be21",
+    "requested-targets.json": "0ef8cd1d61fc232c4ccc4f93c2ec2b34b1a3b0b239f0ca3cd54999b27a5f6742",
+    "stress-cases.json": "a1db0b0d0c14c8a7ad58bc1940438d6474ca5c1a7b41705f9be821bd4cfa6e1c"
+  },
+  "finite_proof_counts": {
+    "comparison_premise_conjunctions": 584,
+    "exact_recovery_equalities": 584,
+    "observed_cell_decompositions": 388,
+    "realized_bias_inequalities": 3
+  },
+  "interpretation": "Every supported within-stratum comparison recovers its known finite-population ATT in this constructed DGP. Completeness is only within the declared candidate pools. Alternative baselines are separate contrasts, not additional independent effects. No estimator optimality or sampling inference is established.",
+  "known_att_range": [
+    12,
+    155
+  ],
+  "observed_cohort_time_cells": 388,
+  "observed_rows": 15520,
+  "potential_outcome_rows": 17280,
+  "python_exact_recovery": true,
+  "rejected_baseline_target_cells": 24,
+  "reproduce": "python3 simulation/run_simulation.py --output-dir artifacts/complex-simulation",
+  "requested_baseline_target_cells": 240,
+  "seed": 20261020,
+  "source_translation_boundary": "Python generates and serializes the DGP and maps CSV rows to Lean literals. This translation is covered by source hashes and mapping tests, not itself formally verified. Lean checks the serialized finite values and declared candidate pools.",
+  "sources_sha256": {
+    "simulation/KnownDGP.lean": "f0ccaf5ab120355d1b984bc2df0f888046e90f8760fb5aee13155b0476e64018",
+    "simulation/run_simulation.py": "897f5c21d915b49668f47bab79bb2682f07ce65d44e5e333581ab580f3c532b9",
+    "verification/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "strata": 2,
+  "stress_cases": [
+    {
+      "baseline": 2004,
+      "cohort": "s0_2006",
+      "control": "s0_2009",
+      "denominator": 40,
+      "did_numerator": 640,
+      "eligible_under_simulation_contract": false,
+      "known_att_numerator": 960,
+      "name": "anticipating_control",
+      "period": 2008,
+      "realized_bias_numerator": -320,
+      "reason": "control_period_in_treatment_or_anticipation_window"
+    },
+    {
+      "baseline": 2010,
+      "cohort": "s0_2012",
+      "control": "s0_2006",
+      "denominator": 40,
+      "did_numerator": -1040,
+      "eligible_under_simulation_contract": false,
+      "known_att_numerator": 1520,
+      "name": "already_treated_control",
+      "period": 2014,
+      "realized_bias_numerator": -2560,
+      "reason": "control_baseline_and_period_treated"
+    },
+    {
+      "baseline": 2013,
+      "cohort": "s0_2018",
+      "control": "s0_never_late",
+      "denominator": 40,
+      "eligible_under_simulation_contract": false,
+      "name": "missing_control_baseline",
+      "period": 2020,
+      "realized_bias_numerator": null,
+      "reason": "control_baseline_unobserved"
+    },
+    {
+      "baseline": 2004,
+      "cohort": "s0_2006",
+      "control": "s1_never",
+      "denominator": 40,
+      "did_numerator": -5120,
+      "eligible_under_simulation_contract": false,
+      "known_att_numerator": 960,
+      "name": "cross_stratum_control",
+      "period": 2008,
+      "realized_bias_numerator": -6080,
+      "reason": "outside_explicit_within_stratum_candidate_pool"
+    }
+  ],
+  "supported_baseline_target_cells": 216,
+  "units": 640,
+  "verification": {
+    "axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "formal_checks": {
+      "FinitePopulation": {
+        "log_sha256": "42b61ba92ee70d6904b273150e7803f025eaefe851359e183fd875f2409d74ce",
+        "theorems": 1559
+      },
+      "KnownDGP": {
+        "log_sha256": "aa0305603826e2710c4461ba0de3b73478c4582d3ed82b352a6e5bc06eaeb625",
+        "theorems": 3
+      }
+    },
+    "kernel_checked": true,
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "structural_certificates": [
+      {
+        "certificate": "stratum-0-verification/certificate.json",
+        "certificate_sha256": "5ed2a709cbbd1889157aaf98c6793fa1a98bff49fab5bbfc21cfcb22cdc65e73",
+        "eligible_links": 292,
+        "kernel_checked": true,
+        "matches_finite_comparison_set": true,
+        "status": "kernel_checked",
+        "stratum": 0
+      },
+      {
+        "certificate": "stratum-1-verification/certificate.json",
+        "certificate_sha256": "0fc3e5e92bc64dc25c7942f6cf91d1cafd275351687f40bed65f5483f0b1aeed",
+        "eligible_links": 292,
+        "kernel_checked": true,
+        "matches_finite_comparison_set": true,
+        "status": "kernel_checked",
+        "stratum": 1
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "verification_seconds": 59.388
+  },
+  "years": 27
+}

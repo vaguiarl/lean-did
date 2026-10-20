@@ -1,0 +1,706 @@
+{
+  "status": "kernel_checked_finite_declarations",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "scope": "Finite structural eligibility and complete enumeration relative to the supplied pool and one absorbing-binary/anticipation contract. No causal identification, estimation, inference, semantic extraction or data validation is proved.",
+  "paper_projection": {
+    "paper": "Card and Krueger (1994)",
+    "theorem": "card_krueger_declared_structure",
+    "encoding": "Coarse ordered times: baseline survey=0, policy=1, post survey=2; NJ adopts at 1, PA never treated within this study window; declared anticipation=0.",
+    "trust_boundary": "Paper-to-schema extraction is human/agent reviewed, not formally verified. Population no anticipation and parallel trends remain unresolved. No raw data were checked."
+  },
+  "synthetic_cohorts": [
+    {
+      "id": "A_2013",
+      "adoption": 2013,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "B_2015",
+      "adoption": 2015,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "C_2017",
+      "adoption": 2017,
+      "observed": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "D_2019",
+      "adoption": 2019,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "E_2021",
+      "adoption": 2021,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "F_2024",
+      "adoption": 2024,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "N_never",
+      "adoption": null,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "S_never_late_sample",
+      "adoption": null,
+      "observed": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    }
+  ],
+  "synthetic_target_cells": [
+    {
+      "theorem": "plan_0_0",
+      "target": "A_2013",
+      "baseline": 2011,
+      "period": 2013,
+      "event_time": 0,
+      "anticipation": 1,
+      "comparators": [
+        "B_2015",
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 5
+    },
+    {
+      "theorem": "plan_0_1",
+      "target": "A_2013",
+      "baseline": 2011,
+      "period": 2014,
+      "event_time": 1,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_0_2",
+      "target": "A_2013",
+      "baseline": 2011,
+      "period": 2015,
+      "event_time": 2,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_0_3",
+      "target": "A_2013",
+      "baseline": 2011,
+      "period": 2016,
+      "event_time": 3,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_0_4",
+      "target": "A_2013",
+      "baseline": 2011,
+      "period": 2017,
+      "event_time": 4,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_0_5",
+      "target": "A_2013",
+      "baseline": 2011,
+      "period": 2018,
+      "event_time": 5,
+      "anticipation": 1,
+      "comparators": [
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_1_0",
+      "target": "B_2015",
+      "baseline": 2013,
+      "period": 2015,
+      "event_time": 0,
+      "anticipation": 1,
+      "comparators": [
+        "C_2017",
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 5
+    },
+    {
+      "theorem": "plan_1_1",
+      "target": "B_2015",
+      "baseline": 2013,
+      "period": 2016,
+      "event_time": 1,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_1_2",
+      "target": "B_2015",
+      "baseline": 2013,
+      "period": 2017,
+      "event_time": 2,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_1_3",
+      "target": "B_2015",
+      "baseline": 2013,
+      "period": 2018,
+      "event_time": 3,
+      "anticipation": 1,
+      "comparators": [
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_1_4",
+      "target": "B_2015",
+      "baseline": 2013,
+      "period": 2019,
+      "event_time": 4,
+      "anticipation": 1,
+      "comparators": [
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_1_5",
+      "target": "B_2015",
+      "baseline": 2013,
+      "period": 2020,
+      "event_time": 5,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_2_0",
+      "target": "C_2017",
+      "baseline": 2015,
+      "period": 2017,
+      "event_time": 0,
+      "anticipation": 1,
+      "comparators": [
+        "D_2019",
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_2_1",
+      "target": "C_2017",
+      "baseline": 2015,
+      "period": 2018,
+      "event_time": 1,
+      "anticipation": 1,
+      "comparators": [
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_2_2",
+      "target": "C_2017",
+      "baseline": 2015,
+      "period": 2019,
+      "event_time": 2,
+      "anticipation": 1,
+      "comparators": [
+        "E_2021",
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_2_3",
+      "target": "C_2017",
+      "baseline": 2015,
+      "period": 2020,
+      "event_time": 3,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_2_4",
+      "target": "C_2017",
+      "baseline": 2015,
+      "period": 2021,
+      "event_time": 4,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_2_5",
+      "target": "C_2017",
+      "baseline": 2015,
+      "period": 2022,
+      "event_time": 5,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_3_0",
+      "target": "D_2019",
+      "baseline": 2017,
+      "period": 2019,
+      "event_time": 0,
+      "anticipation": 1,
+      "comparators": [
+        "E_2021",
+        "F_2024",
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 4
+    },
+    {
+      "theorem": "plan_3_1",
+      "target": "D_2019",
+      "baseline": 2017,
+      "period": 2020,
+      "event_time": 1,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_3_2",
+      "target": "D_2019",
+      "baseline": 2017,
+      "period": 2021,
+      "event_time": 2,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_3_3",
+      "target": "D_2019",
+      "baseline": 2017,
+      "period": 2022,
+      "event_time": 3,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_3_4",
+      "target": "D_2019",
+      "baseline": 2017,
+      "period": 2023,
+      "event_time": 4,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_3_5",
+      "target": "D_2019",
+      "baseline": 2017,
+      "period": 2024,
+      "event_time": 5,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_4_0",
+      "target": "E_2021",
+      "baseline": 2019,
+      "period": 2021,
+      "event_time": 0,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_4_1",
+      "target": "E_2021",
+      "baseline": 2019,
+      "period": 2022,
+      "event_time": 1,
+      "anticipation": 1,
+      "comparators": [
+        "F_2024",
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 3
+    },
+    {
+      "theorem": "plan_4_2",
+      "target": "E_2021",
+      "baseline": 2019,
+      "period": 2023,
+      "event_time": 2,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_4_3",
+      "target": "E_2021",
+      "baseline": 2019,
+      "period": 2024,
+      "event_time": 3,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_4_4",
+      "target": "E_2021",
+      "baseline": 2019,
+      "period": 2025,
+      "event_time": 4,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_4_5",
+      "target": "E_2021",
+      "baseline": 2019,
+      "period": 2026,
+      "event_time": 5,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_5_0",
+      "target": "F_2024",
+      "baseline": 2022,
+      "period": 2024,
+      "event_time": 0,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_5_1",
+      "target": "F_2024",
+      "baseline": 2022,
+      "period": 2025,
+      "event_time": 1,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_5_2",
+      "target": "F_2024",
+      "baseline": 2022,
+      "period": 2026,
+      "event_time": 2,
+      "anticipation": 1,
+      "comparators": [
+        "N_never",
+        "S_never_late_sample"
+      ],
+      "comparator_count": 2
+    },
+    {
+      "theorem": "plan_5_3",
+      "target": "F_2024",
+      "baseline": 2022,
+      "period": 2027,
+      "event_time": 3,
+      "anticipation": 1,
+      "comparators": [],
+      "comparator_count": 0
+    },
+    {
+      "theorem": "plan_5_4",
+      "target": "F_2024",
+      "baseline": 2022,
+      "period": 2028,
+      "event_time": 4,
+      "anticipation": 1,
+      "comparators": [],
+      "comparator_count": 0
+    },
+    {
+      "theorem": "plan_5_5",
+      "target": "F_2024",
+      "baseline": 2022,
+      "period": 2029,
+      "event_time": 5,
+      "anticipation": 1,
+      "comparators": [],
+      "comparator_count": 0
+    }
+  ],
+  "target_cells_checked": 36,
+  "candidate_control_checks": 288,
+  "eligible_edges": 98,
+  "negative_cases": 8,
+  "generic_theorems": [
+    "check_sound",
+    "discover_sound",
+    "discover_complete",
+    "discovered_future_adoption"
+  ],
+  "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_dependency_scope": "Only standard Lean propext, Classical.choice and Quot.sound are reported. No sorryAx, custom axioms or native_decide is used. All generated paper/synthetic/negative declarations are compiled.",
+  "files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "LeanDidPilot.lean": "ae21fc420e109462622848ba1e311163be4463053c41f5c84b49a3cf19103b23",
+    "PilotCases.lean": "1c718c073334b82117a1ac84aa3048b065080d20d155b1f834fdd6edf08f6f7c",
+    "run_pilot.py": "91d19569f5abff6c4f3b0574c8f2d62237f613efd17b0ade15427d7265c8c853"
+  },
+  "log_sha256": "8eb884c26975fcb7dee67f24e47857e218e079b67f37cac367c30a2da7a6c6b6"
+}

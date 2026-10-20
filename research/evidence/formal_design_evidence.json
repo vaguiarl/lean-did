@@ -1,0 +1,435 @@
+{
+  "review_date": "2026-10-20",
+  "scope": "Conceptual architecture and official software documentation audit; no software implementation or Lean theorem was produced.",
+  "key_claim": "lean-did should be a researcher-facing agent skill that accepts a natural-language paper or protocol, existing R/Python code, or a guided design interface; translates the evidence into a versioned design-and-estimand declaration; checks supported formal contracts in Lean; and automates justified analysis through existing R/Python packages.",
+  "skill_first_ux": {
+    "status": "Conceptual revision requested by the user; no skill was installed, implemented or validated in any agent platform.",
+    "philosophy": "The researcher describes the study and desired causal question. The skill manages the Lean verification flow and the analysis workflow. R and Python are execution backends and reproducibility outputs; they are not the primary user experience.",
+    "input_modes": [
+      "Natural-language paper, research protocol, design description or analysis question, with source passages retained.",
+      "Existing R/Python scripts or notebooks, including explicit estimator calls, variable construction, samples, weights, fixed effects and uncertainty settings.",
+      "A guided researcher-facing interface for design, target, assumptions and unresolved choices."
+    ],
+    "flow": [
+      {
+        "step": "extract",
+        "action": "Read the supplied material and proposed code; identify units, treatment histories, timing, sampling, target estimands, comparators, covariates, assumptions and analysis settings. Distinguish what the paper intends from what code actually requests."
+      },
+      {
+        "step": "record provenance",
+        "action": "Attach source document/page/span or code file/line/call to every extracted declaration. Mark each field as explicitly stated, mechanically derived, agent-inferred or unresolved. Preserve alternative interpretations and source conflicts."
+      },
+      {
+        "step": "resolve consequential ambiguities",
+        "action": "Show only the choices that materially affect identification, target, sample or inference. Do not invent parallel-trends assumptions, absence of spillovers, anticipation bounds or scientific meaning of variables. Continue independent checks while dependent claims remain unresolved."
+      },
+      {
+        "step": "formal checks",
+        "action": "Compile the provenance-bearing declaration into the canonical intermediate representation. Check supported design consistency, nonvacuity witnesses, cell/comparator support, theorem applicability and package configuration contracts in Lean. Expose failed, unknown, unsupported and not-formalized outcomes separately."
+      },
+      {
+        "step": "analysis actions",
+        "action": "Within the researcher's authorized scope, select compatible backend candidates, generate reproducible code, execute justified analysis and diagnostics, and reconcile actual output samples, target cells and aggregation weights. Return material design choices to the researcher rather than silently strengthening assumptions or changing the target."
+      },
+      {
+        "step": "report",
+        "action": "Explain the requested causal target, what Lean checked, what remains assumed, why a package/configuration was selected, what changed from supplied code, which diagnostics ran, and what the numerical results mean within the stated contract. Export the verification and analysis record."
+      }
+    ],
+    "semantic_fidelity_boundary": [
+      "Lean checks the formalized statement supplied to it. Kernel acceptance does not establish that an agent correctly interpreted a paper, protocol or researcher's intent.",
+      "An extraction ledger and source-linked declarations make semantic interpretation reviewable; they are not themselves proofs of translation correctness.",
+      "Mechanically parsed code establishes requested computation, not the truth of the causal assumptions or the scientific validity of variable meanings.",
+      "A source-to-schema translation claim is independently unverified unless a restricted input language or separate verified translator supports it. The report must keep this boundary visible."
+    ],
+    "portable_architecture": {
+      "intended_hosts": "Codex or Claude, subject to a separately verified host adapter and available tool permissions. No validated Claude compatibility is claimed.",
+      "shared_core": "Human-readable skill instructions, versioned input schema, assumption/theorem/backend registries, provenance format, Lean checker interface and report templates.",
+      "host_adapter": "Document ingestion, code inspection, tool invocation, local/runtime access, researcher clarification UI and artifact presentation are host-specific. Keep these outside the mathematical contracts.",
+      "backend_adapters": "R/Python package execution and reproducibility environments remain versioned components invoked by the skill.",
+      "codex_reference": "https://learn.chatgpt.com/docs/build-skills",
+      "reference_status": "Official Codex skill documentation reviewed by the parent agent; cited as a host-design reference, not evidence that the proposed skill exists."
+    },
+    "planned_outputs": [
+      "Researcher-facing analysis and verification report with concise actionable explanations.",
+      "Source-linked design, estimand and assumption ledger with explicit unresolved interpretations.",
+      "Machine-readable canonical study declaration and configuration manifest.",
+      "Lean check results and proof artifacts where actual formalization exists, with theorem/toolchain versions and trust boundaries.",
+      "Reproducible R/Python scripts, backend package/environment versions, run log, data fingerprint and numerical outputs."
+    ],
+    "mvp_ux": "Start with one skill workflow that audits a supplied DiD protocol or script, extracts a reviewable study declaration, performs the narrow supported Lean checks, and generates or runs one pinned compatible analysis. Keep unsupported method families visible through the literature registry."
+  },
+  "novelty": {
+    "existing": "Credible Answers already provides a design-to-estimator guide and Stata whichDIDshouldIuse automatically classifies designs and offers estimators.",
+    "proposed_distinction": "Machine-checkable compatibility and theorem contracts; explicit unsupported and unknown states; exact target/aggregation mapping; assumption provenance; auditable proof and backend version manifests.",
+    "caveat": "This establishes a concrete differentiation from the reviewed selection guide, not a claim that no prior proof-assisted causal design system exists.",
+    "sources": [
+      "credible_guide",
+      "credible_packages"
+    ]
+  },
+  "proof_boundary": [
+    "A proof that assumptions imply an identification result is distinct from proving that the assumptions are mutually satisfiable.",
+    "Contradictory premises imply arbitrary conclusions. For supported finite declaration templates require a constructive model or design witness; never market a compiled implication alone as a consistency certificate.",
+    "General satisfiability of arbitrary causal assumptions is outside an executable checker. Report UNKNOWN where no supported decision procedure or model witness is supplied.",
+    "Observed treatment paths can refute an absorbing-treatment declaration; observed pretrends cannot establish population parallel trends or no anticipation.",
+    "Positive cell counts establish finite sample availability, not population overlap or representative sampling.",
+    "Lean can check a theorem about an ideal estimator without checking the numerical R/Python implementation. Keep identification proof, inference proof, finite-data validation, and backend conformance as separate statuses.",
+    "A hash binds a certificate to bytes and a configuration; it does not establish the accuracy of measurements, the causal meaning of variables, or the absence of omitted interventions.",
+    "Inference requires its own sampling, dependence, regularity, cluster, nuisance-model, and approximation conditions. Identification alone does not certify confidence intervals.",
+    "A finite-design compatibility check supplies no causal-truth certificate. Record assumptions as conditional hypotheses with human justification, not fabricated evidence.",
+    "A missing theorem or unsupported package feature is not evidence of inconsistency. Return unsupported or unknown explicitly."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Structured declaration and R/Python backend interface behind the researcher-facing skill",
+        "contents": [
+          "Study units, sampling units, treatment assignment units, unit identifiers, time order and spacing, outcome scale, data layout and attrition handling",
+          "Treatment histories, exposure mapping, binary/multivalued/continuous domain, absorbing/reversible behavior, anticipation horizon, carryover horizon",
+          "Target population and ATT/ATE/group-time/event-time/dose-level/dose-slope/path effect estimand; horizon-specific support and normalized aggregation weights",
+          "Control eligibility rule, baseline rule, covariate measurement periods and conditioning set, sampling weights and target population",
+          "Assumption declarations, evidence/justification text, package and inference preferences"
+        ]
+      },
+      {
+        "name": "Canonical intermediate representation",
+        "contents": [
+          "Versioned typed schema shared by both language interfaces; normalize sentinels for never treated, calendar and event time, treatment histories, and weight semantics.",
+          "Keep user intent separate from backend-compiled configuration so defaults cannot silently alter the estimand or sample.",
+          "Serialize explicit settings, analysis sample transformations, package versions, registry revision, Lean toolchain, theorem revision, and data fingerprint."
+        ]
+      },
+      {
+        "name": "Lean compatibility core",
+        "contents": [
+          "Executable predicates over finite design metadata with a soundness theorem: checker success implies the declarative compatibility proposition.",
+          "Lean independently rechecks serialized finite metadata or a proof witness; do not simply trust booleans computed in Python/R.",
+          "Separate consistency checks, population identification hypotheses, and backend capability checks.",
+          "Prefer kernel-reduced decisions or explicit proof witnesses for the small finite core; native compilation increases the trusted computing base.",
+          "Audit theorem axioms and dependencies, reject sorryAx and unapproved custom axioms, pin toolchain and theorem library."
+        ]
+      },
+      {
+        "name": "Identification and inference theorem registry",
+        "contents": [
+          "Each result states precise data structure, target, comparator, time window, potential-outcome/exposure model, anticipation/carryover convention, support and integrability conditions.",
+          "Record theorem identifier, published source and version, actual formalization status, parameterization, and required assumptions.",
+          "A literature-backed route may be offered before formalization, but its identification status must state not formalized."
+        ]
+      },
+      {
+        "name": "Backend adapter registry",
+        "contents": [
+          "One contract per package, release or commit, function, estimator variant, sample and weight semantics, arguments, output estimand, inference capabilities and verified examples.",
+          "Return all matching methods with their assumptions and targets; routing need not select one universally best estimator.",
+          "Require explicit decisions for sample loss, changed target populations, stronger assumptions, bins, extrapolation, reference periods, or altered aggregation.",
+          "Generate R/Python code and a plain-language explanation including minimal violated requirements when a route fails."
+        ]
+      },
+      {
+        "name": "Certificate and reproducible analysis",
+        "contents": [
+          "Separate statuses for schema checked, finite design compatible, declaration nonvacuity witnessed, identification theorem checked, inference theorem checked, backend conformance tested, numerical run completed.",
+          "List empirical diagnostics separately from asserted causal assumptions.",
+          "Post-run reconcile package output cells, dropped units, weights and coefficient labels with intended design; invalidate stale certificate after changes."
+        ]
+      }
+    ],
+    "conceptual_theorem_contracts": [
+      "Finite contract: checkCompatible(design, estimand, configuration, backendContract) = true -> Compatible(design, estimand, configuration, backendContract).",
+      "Nonvacuity contract for supported templates: explicit witness m with DesignFacts(m, design) and TemplateAssumptions(m, assumptions). This need not preserve observed outcome values unless that stronger claim is explicitly checked.",
+      "Identification contract: for every model m satisfying DesignSemantics(design), Assumptions(m), and PopulationSupport(m, targetCells), the observable functional equals the requested causal target.",
+      "Inference contract: a separately formalized sampling/asymptotic theorem under its own regularity and dependence hypotheses. Do not inherit it from the identification certificate.",
+      "Backend contract: compiled settings implement the same declared functional and aggregation according to a pinned adapter; mathematical implementation correctness remains unproved unless separately verified."
+    ],
+    "status_vocabulary": [
+      "passed",
+      "failed",
+      "not_applicable",
+      "not_formalized",
+      "unsupported",
+      "unknown"
+    ],
+    "practical_checks": [
+      "Unique unit-time keys for panel declarations, declared repeated-cross-section identity convention, time index consistency, missingness and nonnegative sampling weights",
+      "Binary/continuous treatment coding, observed reversals, changes before the claimed adoption time, left-censored first treatment, and always-treated units",
+      "Availability of target cohort/horizon and baseline observations, nonempty admissible comparator cells, and aggregate weights supported only on identified cells",
+      "Anticipation-safe comparator eligibility and uncontaminated baseline; an observed untreated unit may already be inside its declared anticipation window",
+      "Fixed event-time cohorts versus changing composition; omitted bins and reference periods; no implicit redefinition of the requested overall ATT",
+      "Backend-specific restrictions on panel layout, covariates, dose history, bootstrap/clustering combinations and output covariance"
+    ]
+  },
+  "precise_mvp_example": {
+    "setting": "Discrete equally spaced periods; binary absorbing adoption; common anticipation horizon a >= 0; target ATT(g,t) for post-adoption t >= g.",
+    "symbols": "G is first adoption time or infinity. Define safe untreated status at s by G > s+a.",
+    "baseline": "A standard anticipation-safe baseline is b = g-a-1, provided b exists in the observed time index.",
+    "controls": "A not-yet-treated comparator at both b and t must satisfy G > max(b,t)+a, excluding the target cohort. A never-treated comparator satisfies this automatically.",
+    "support": "Check finite positive counts for target and eligible comparator observations at the needed times. Retain population support/overlap as an explicit assumption; finite counts cannot prove it.",
+    "failure_example": "If all groups adopt by period 2020 and a=1, no not-yet-treated comparator remains safe in period 2019 or later. Reject those cells for this contract rather than extrapolating.",
+    "caveat": "Other identification results and control conventions need their own contract; this rule is not a universal restriction on all DiD estimators."
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "outcome": "Researcher-facing skill workflow, source-linked extraction ledger, versioned design schema, transparent literature and software registry, R/Python backend adapters, reproducible route generation, and clear status boundaries."
+    },
+    {
+      "stage": 2,
+      "outcome": "Lean-certified finite validation for canonical 2x2 and binary absorbing staggered panels; nonempty cell support, anticipation-safe comparators, target aggregation and package configurations.",
+      "candidate_adapters": [
+        "R DRDID",
+        "R did",
+        "Python moderndid.att_gt",
+        "Python differences.ATTgt"
+      ],
+      "selection_caveat": "Choose only after pinning releases and conformance tests; this is a proposed shortlist."
+    },
+    {
+      "stage": 3,
+      "outcome": "Formalize a simple 2x2 mean identity under consistency/no-anticipation/parallel-trends with positive denominators, then group-time identification and weighted aggregation. Start with a finite probability model or cell means; label its scope honestly."
+    },
+    {
+      "stage": 4,
+      "outcome": "Add imputation, Sun-Abraham, local projections, repeated cross sections, unbalanced panels and sensitivity interfaces with separate theorems and estimator-specific contracts."
+    },
+    {
+      "stage": 5,
+      "outcome": "Extend the core to continuous dose and response targets, reversible/dynamic paths, multiple treatments and DDD, interference/exposure, IV, distributional targets and specialized inference as distinct modules.",
+      "caveat": "A broad literature registry can precede formal coverage; no promise of simultaneous full formalization of all contemporary DiD designs."
+    }
+  ],
+  "package_support": [
+    {
+      "package": "DRDID",
+      "language": "R",
+      "documented_scope": "Two groups and two periods; conditional parallel trends; panel and repeated cross-section ATT estimators, including locally efficient doubly robust procedures.",
+      "source": "drdid",
+      "verified": "Official maintainer documentation; no release pinned."
+    },
+    {
+      "package": "did",
+      "language": "R",
+      "documented_scope": "att_gt group-time effects with staggered adoption; never-treated or not-yet-treated comparators, anticipation and baseline settings, panel/repeated cross-section and unbalanced-panel controls.",
+      "contract_watch": "Covariate and sampling-weight semantics depend on panel handling. Package docs and NEWS contain recent option/validation changes, so match release-specific behavior.",
+      "sources": [
+        "r_did_attgt",
+        "r_did_news"
+      ],
+      "verified": "Current official documentation; the retrieved NEWS includes development versions and is not itself a release guarantee."
+    },
+    {
+      "package": "fixest::sunab",
+      "language": "R",
+      "documented_scope": "Sun-Abraham cohort-relative-time interactions and aggregation.",
+      "contract_watch": "Reference cohort/period handling and bins matter. Official docs warn that automatic relative-time construction can classify a pre-sample treated cohort as never treated if its date is absent from the observed period set.",
+      "source": "fixest_sunab",
+      "verified": "Official page displays 0.14.2; installed/released availability not independently checked."
+    },
+    {
+      "package": "did2s",
+      "language": "R",
+      "documented_scope": "Gardner two-stage procedure; explicit first-stage, second-stage, treatment, clustering and weights arguments.",
+      "contract_watch": "The first-stage sample must be uncontaminated under the anticipation/carryover contract; two-stage variance requires correction.",
+      "source": "r_did2s",
+      "verified": "Official page displays 1.0.2; no environment installation performed."
+    },
+    {
+      "package": "didimputation",
+      "language": "R",
+      "documented_scope": "Borusyak-Jaravel-Spiess imputation implementation; static and horizon/event-study examples.",
+      "contract_watch": "Do not assume that all BJS theoretical settings or options are supported by this R adapter.",
+      "source": "r_didimputation",
+      "verified": "Official author repository; commit and API need pinning."
+    },
+    {
+      "package": "DIDmultiplegtDYN",
+      "language": "R",
+      "documented_scope": "Staggered first-switch designs, including nonbinary/reversible treatment and lagged effects; different normalized and nonnormalized targets.",
+      "contract_watch": "Switchers require appropriate not-yet-switchers with matching baseline treatment; target and lag semantics differ from fixed-dose response estimands. Some continuous-baseline inference has explicitly limited theoretical justification.",
+      "source": "dyn",
+      "verified": "Official repository documents CRAN installation and separate development installation."
+    },
+    {
+      "package": "did_multiplegt_stat",
+      "language": "R",
+      "documented_scope": "Official repository includes an R interface for AS/WAS/IV-WAS in switcher/stayer designs with static effects.",
+      "contract_watch": "Official ecosystem index currently omits R while the repository has an R directory and installation instructions. R interface and options differ from Stata; verify a concrete commit.",
+      "sources": [
+        "stat",
+        "credible_packages"
+      ],
+      "verified": "R source presence and documented API verified; no claim of package-index parity."
+    },
+    {
+      "package": "contdid",
+      "language": "R",
+      "documented_scope": "Staggered adoption with heterogeneous time-invariant continuous doses; level ATT versus slope ACRT, dose/event-study aggregation and spline settings.",
+      "contract_watch": "README excludes time-varying doses, repeated cross sections, unbalanced panels and covariates. Signature presence alone does not establish feature support.",
+      "sources": [
+        "contdid",
+        "contdid_readme"
+      ],
+      "verified": "Official documentation and README; no release pinned."
+    },
+    {
+      "package": "HonestDiD",
+      "language": "R",
+      "documented_scope": "Sensitivity and robust inference under specified restrictions on deviations from parallel trends.",
+      "contract_watch": "Coefficient/covariance ordering, reference normalization, pre/post windows and target contrast need exact reconciliation. A sensitivity wrapper has its own restrictions beyond estimator validity.",
+      "source": "honestdid",
+      "verified": "Official author repository."
+    },
+    {
+      "package": "synthdid",
+      "language": "R",
+      "documented_scope": "Official implementation requires panel outcomes and a simultaneous treated block.",
+      "contract_watch": "Separate SDID's broader literature from this implementation's supported adoption structure.",
+      "source": "synthdid",
+      "verified": "Official maintainer documentation; no language or staggered-adoption parity inferred."
+    },
+    {
+      "package": "differences",
+      "language": "Python",
+      "documented_scope": "ATTgt docs cover panel/unbalanced/repeated cross-section structures, two/multiple periods, fixed/staggered timing, and cohort-time-stratum effects.",
+      "contract_watch": "Its multivalued-treatment strata interface is not generic time-varying continuous-dose support. Baseline/delta covariate choices require distinct contract semantics.",
+      "source": "python_differences",
+      "verified": "Official API documentation; no current release or maintenance claim."
+    },
+    {
+      "package": "PyFixest",
+      "language": "Python",
+      "documented_scope": "TWFE, saturated Sun-Abraham event studies, did2s and local-projection DiD.",
+      "contract_watch": "Support does not imply numerical or inference parity with fixest or each method's original implementation.",
+      "source": "pyfixest",
+      "verified": "Current official tutorial notebook reports 0.40.1; no installation performed."
+    },
+    {
+      "package": "ModernDiD",
+      "language": "Python",
+      "documented_scope": "Current docs list staggered and two-period DiD, DDD, continuous-dose, intertemporal, dynamic covariate balancing, ML/ETWFE and HonestDiD interfaces.",
+      "contract_watch": "Different estimator families have different assumptions; dynamic covariate balancing is not just another parallel-trends estimator. Continuous-dose docs limit covariates, unbalanced panels and discrete-dose support. Avoid describing generic API presence as feature parity.",
+      "sources": [
+        "moderndid",
+        "moderndid_overview",
+        "moderndid_release"
+      ],
+      "verified": "Official 0.3.1 release notes dated 2026-10-15. Some search-cache and linked pages still display 0.2.0, so pin a release and recheck API source."
+    },
+    {
+      "package": "py-did-multiplegt-dyn / did-multiplegt-stat / did-had",
+      "language": "Python",
+      "documented_scope": "Credible Answers official package index provides Python install routes for these method families.",
+      "contract_watch": "Verify each backend's release, options and target independently; index describes a common methodology, not option-by-option parity.",
+      "source": "credible_packages",
+      "verified": "Official index only; installation and conformance not tested."
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean_validation",
+      "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+      "claim": "Lean kernel checks proof terms; native decision evaluation introduces additional compiler trust."
+    },
+    {
+      "id": "lean_axioms",
+      "url": "https://lean-lang.org/doc/reference/latest/Axioms",
+      "claim": "Lean tracks theorem axioms and documents native decision trust."
+    },
+    {
+      "id": "credible_guide",
+      "url": "https://credible-answers.github.io/Which-Difference-in-Differences-estimator-should-I-use/",
+      "claim": "Existing design/estimand selection guide and automatic Stata whichDIDshouldIuse."
+    },
+    {
+      "id": "credible_packages",
+      "url": "https://credible-answers.github.io/packages.html",
+      "claim": "Official package/language index, including Python dyn/stat/had and R dist_lag_het."
+    },
+    {
+      "id": "drdid",
+      "url": "https://psantanna.com/DRDID/",
+      "claim": "Two-period/two-group conditional DiD, panel and repeated cross-section implementations."
+    },
+    {
+      "id": "r_did_attgt",
+      "url": "https://bcallaway11.github.io/did/reference/att_gt.html",
+      "claim": "att_gt inputs, comparator, anticipation, baseline and panel/weight options."
+    },
+    {
+      "id": "r_did_news",
+      "url": "https://github.com/bcallaway11/did/blob/master/NEWS.md",
+      "claim": "Recent development changes illustrate configuration and validation drift."
+    },
+    {
+      "id": "fixest_sunab",
+      "url": "https://lrberge.github.io/fixest/reference/sunab.html",
+      "claim": "Sun-Abraham interaction semantics, references, bins, and automatic cohort classification warning."
+    },
+    {
+      "id": "r_did2s",
+      "url": "https://kylebutts.github.io/did2s/",
+      "claim": "Two-stage estimator interface and corrected second-stage uncertainty."
+    },
+    {
+      "id": "r_didimputation",
+      "url": "https://github.com/kylebutts/didimputation",
+      "claim": "R BJS imputation package and horizon/pretrend examples."
+    },
+    {
+      "id": "dyn",
+      "url": "https://github.com/Credible-Answers/did_multiplegt_dyn",
+      "claim": "Staggered first-switch dynamic treatment estimation; normalized target, baseline controls and option restrictions."
+    },
+    {
+      "id": "stat",
+      "url": "https://github.com/Credible-Answers/did_multiplegt_stat",
+      "claim": "Static switcher/stayer AS/WAS/IV-WAS method and R source/interface."
+    },
+    {
+      "id": "contdid",
+      "url": "https://bcallaway11.github.io/contdid/reference/cont_did.html",
+      "claim": "Dose-level and slope targets, dose coding and API settings."
+    },
+    {
+      "id": "contdid_readme",
+      "url": "https://github.com/bcallaway11/contdid/blob/main/README.md",
+      "claim": "Current documented continuous-dose implementation limitations."
+    },
+    {
+      "id": "honestdid",
+      "url": "https://github.com/asheshrambachan/HonestDiD",
+      "claim": "Sensitivity restrictions and adapters require careful event-study coefficient/covariance alignment."
+    },
+    {
+      "id": "synthdid",
+      "url": "https://synth-inference.github.io/synthdid/",
+      "claim": "Official R implementation requires simultaneous block adoption."
+    },
+    {
+      "id": "python_differences",
+      "url": "https://differences.readthedocs.io/en/latest/api_reference/attgt.html",
+      "claim": "Python ATTgt supports named data layouts, stratum estimands and covariate timing options."
+    },
+    {
+      "id": "pyfixest",
+      "url": "https://pyfixest.org/tutorials/difference-in-differences.html",
+      "claim": "Python saturated/Sun-Abraham, did2s and lpdid examples; tutorial version 0.40.1."
+    },
+    {
+      "id": "moderndid",
+      "url": "https://moderndid.readthedocs.io/en/latest/",
+      "claim": "Current advertised estimator families."
+    },
+    {
+      "id": "moderndid_overview",
+      "url": "https://moderndid.readthedocs.io/en/latest/user_guide/estimator_overview.html",
+      "claim": "Estimator-specific setup and limitations; some linked content retains old version label."
+    },
+    {
+      "id": "moderndid_release",
+      "url": "https://moderndid.readthedocs.io/en/latest/release/0.3.1-notes.html",
+      "claim": "0.3.1 official release notes dated 2026-10-15."
+    }
+  ]
+}

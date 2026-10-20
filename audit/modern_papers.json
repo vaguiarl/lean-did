@@ -1,0 +1,316 @@
+{
+  "audit_date": "2026-10-20",
+  "audit_kind": "Source-backed human compatibility audit; no Lean certificate and no replication execution",
+  "scope": "Two published empirical papers; reported design choices and assumptions, not empirical truth or re-estimated results",
+  "status_legend": {
+    "documented_compatible": "Reported choice fits the named candidate contract, conditional on assumptions and faithful implementation",
+    "requires_restriction": "A narrower design or additional assumption is needed for that contract",
+    "assumption_unresolved": "Not establishable from paper text or a proof checker",
+    "implementation_unchecked": "Data/code would be needed to verify implementation",
+    "reporting_ambiguity": "Source statements require reconciliation"
+  },
+  "papers": [
+    {
+      "id": "miller_johnson_wherry_2021",
+      "citation": "Sarah Miller, Norman Johnson, Laura R. Wherry (2021), Medicaid and Mortality: New Evidence From Linked Survey and Administrative Data, Quarterly Journal of Economics 136(3):1783–1829",
+      "doi": "https://doi.org/10.1093/qje/qjab004",
+      "published_online": "2021-01-30",
+      "publication_verified": true,
+      "sources": [
+        {
+          "id": "publisher",
+          "url": "https://doi.org/10.1093/QJE/QJAB004",
+          "role": "Publisher metadata verified; full journal text unavailable"
+        },
+        {
+          "id": "main",
+          "url": "https://www.nber.org/papers/w26081.pdf",
+          "local": "audit/sources/miller_johnson_wherry_2021_author.pdf",
+          "role": "Final January 2021 author version, 37 PDF pages including covers; printed page = PDF page minus 2"
+        },
+        {
+          "id": "appendix",
+          "url": "https://back.nber.org/appendix/w26081/ACA_Mortality_Paper_Appendix_final.pdf",
+          "local": "audit/sources/miller_johnson_wherry_2021_appendix.pdf",
+          "role": "Online appendix dated January 8, 2021; printed and PDF pagination coincide"
+        }
+      ],
+      "extracted_protocol": [
+        {
+          "criterion": "data_and_population",
+          "fact": "2008–2013 restricted ACS respondents linked to Numident deaths through 2017; citizens aged 55–64 in 2014, low income or low education, excluding SSI recipients and pre-2014 expansion jurisdictions.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §III, printed pp.5–7 / PDF pp.7–9"
+        },
+        {
+          "criterion": "outcome_and_target",
+          "fact": "Annual death indicator among people alive at year start; deaths removed thereafter. Policy expansion effect; coverage-scaled interpretation is separate.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §III p.7; §VIII.A pp.19–20"
+        },
+        {
+          "criterion": "treatment_timing",
+          "fact": "Four expansion cohorts, 2014–2017; implementation on/after July 1 assigned to following year.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §IV p.8 fn14; §VI.A p.14"
+        },
+        {
+          "criterion": "baseline_estimation",
+          "fact": "State, year, survey-wave effects and interview-year indicator; event baseline −1, early leads binned; LPM, ACS weights, state clustering.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §IV eq.(1), pp.8–9"
+        },
+        {
+          "criterion": "baseline_scalar_summary",
+          "fact": "Single post-expansion interaction summarizes post years. Timing comparisons contribute 10.62%; never-treated comparisons 89.38%.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §IV p.9; appendix Table A5 p.17"
+        },
+        {
+          "criterion": "heterogeneity_robust_checks",
+          "fact": "2014-only versus never-expanded sample; Sun–Abraham cohort interactions weighted by relevant treated-cohort shares.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "appendix §5 pp.6–7, Figure A2 p.26"
+        },
+        {
+          "criterion": "inference_sensitivity",
+          "fact": "Census-division clustering with wild bootstrap; Conley spatial errors after county aggregation.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "appendix §4 pp.5–6; Table A8 p.19"
+        },
+        {
+          "criterion": "pretrend_sensitivity",
+          "fact": "Roth power calculation and Rambachan–Roth sensitivity exercise; alternative covariates specified.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "appendix §4 pp.5–6; main §VI.B–C pp.14–16"
+        }
+      ],
+      "contract_audit": [
+        {
+          "criterion": "absorbing_adoption_encoding",
+          "status": "documented_compatible",
+          "reason": "Policy timing can be represented as absorbing binary adoption; verify annual recoding and excluded early adopters against source data."
+        },
+        {
+          "criterion": "annual_timing_coarsening",
+          "status": "requires_restriction",
+          "reason": "Actual late-year expansions precede the coded adoption year. An annual no-pre-exposure contract requires an explicit exposure/coarsening convention or exclusion of partially exposed baseline years; this is distinct from behavioral anticipation.",
+          "provenance": "main §IV p.8 fn14"
+        },
+        {
+          "criterion": "heterogeneity_unrestricted_baseline_ATT",
+          "status": "requires_restriction",
+          "reason": "Pooled baseline coefficients do not automatically certify a chosen ATT with unrestricted cohort/dynamic heterogeneity. Timing-comparison diagnostics establish exposure to that concern, not realized bias."
+        },
+        {
+          "criterion": "reported_robust_alternatives",
+          "status": "documented_compatible",
+          "reason": "2014-only comparison fits a common-adoption contract. Interaction-weighted alternative fits a staggered cohort contract, subject to control-group, support, and weight checks in code. Nonexpanders are untreated only through the 2017 followup horizon."
+        },
+        {
+          "criterion": "risk_set_estimand",
+          "status": "requires_restriction",
+          "reason": "A death-among-survivors outcome needs a survival/risk-set estimand contract. A fixed-cohort balanced-panel ATT certificate cannot silently substitute for it."
+        },
+        {
+          "criterion": "covariates",
+          "status": "documented_compatible",
+          "reason": "Baseline adjustment is specified; sensitivity controls need separate causal status and timing declarations before covariate-conditional certification."
+        },
+        {
+          "criterion": "anticipation",
+          "status": "assumption_unresolved",
+          "reason": "No finite anticipation bound is established by pretrend diagnostics."
+        },
+        {
+          "criterion": "identification",
+          "status": "assumption_unresolved",
+          "reason": "Untreated parallel trends, consistency, absence of relevant spillovers, and valid exposure/record linkage remain substantive assumptions."
+        },
+        {
+          "criterion": "inference",
+          "status": "documented_compatible",
+          "reason": "Baseline clusters match state intervention. Reported spatial and few-cluster sensitivity is appropriate evidence, not a guarantee of coverage."
+        },
+        {
+          "criterion": "implementation",
+          "status": "implementation_unchecked",
+          "reason": "Restricted linked microdata and estimation code were not run. Cohort support, migration assignment, missingness, survival selection, exact weights, and package implementation remain unchecked."
+        }
+      ],
+      "overall_verdict": "Conditional structural compatibility for the explicitly reported common-cohort and interaction-weighted alternatives; baseline broad ATT and survival-target certification require additional contracts. No demonstrated paper-wide design contradiction; no causal-truth or Lean pass.",
+      "routing_implication": "Separate common-adoption, staggered interaction-weighted, and survival-risk-set branches. Do not route policy effects automatically to a treatment-on-the-treated coverage estimand.",
+      "summary": "Published QJE 2021. Evaluated variants: baseline pooled event study, 2014-only versus nonexpanders through 2017, and Sun–Abraham interaction-weighted robustness. Comparators and cohort aggregation are documented; broad identifying assumptions are unresolved. The baseline is not automatically a heterogeneous-effects ATT. Annual coding assigns late-year expansion to the next year, so nominal pre-years can contain partial exposure. Mortality among survivors also requires a risk-set target. Verdict: conditional comparator/estimator compatibility for the restricted variants; additional timing and survival contracts required. No replication or Lean verification of this empirical design.",
+      "evaluated_variants": [
+        "Baseline pooled event study and scalar DD, main eq.(1), §IV",
+        "2014-only expansion cohort versus states unexpanded through end-2017, appendix §5/Figure A2(a)",
+        "Sun–Abraham interaction-weighted event study, appendix §5/Figure A2(b)"
+      ],
+      "source_links": [
+        {
+          "label": "Main eq.(1) and timing footnote; author printed p.8",
+          "url": "https://www.nber.org/papers/w26081.pdf#page=10"
+        },
+        {
+          "label": "Appendix §5 cohort checks; pp.6–7",
+          "url": "https://back.nber.org/appendix/w26081/ACA_Mortality_Paper_Appendix_final.pdf#page=6"
+        },
+        {
+          "label": "Appendix Table A5 decomposition; p.17",
+          "url": "https://back.nber.org/appendix/w26081/ACA_Mortality_Paper_Appendix_final.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "cengiz_dube_lindner_zipperer_2019",
+      "citation": "Doruk Cengiz, Arindrajit Dube, Attila Lindner, Ben Zipperer (2019), The Effect of Minimum Wages on Low-Wage Jobs, Quarterly Journal of Economics 134(3):1405–1454",
+      "doi": "https://doi.org/10.1093/qje/qjz014",
+      "published_online": "2019-05-02",
+      "publication_verified": true,
+      "sources": [
+        {
+          "id": "publisher",
+          "url": "https://doi.org/10.1093/qje/qjz014",
+          "role": "Publisher metadata verified"
+        },
+        {
+          "id": "main",
+          "url": "https://www.russellsage.org/sites/default/files/Effects%20of%20Minimum%20Wage%20on%20Low-Wage%20Jobs.pdf",
+          "local": "audit/sources/cengiz_etal_2019_published.pdf",
+          "role": "Published article PDF; printed page = PDF page + 1404"
+        },
+        {
+          "id": "appendix",
+          "url": "https://discovery.ucl.ac.uk/id/eprint/10072209/1/CDLZ_qje.pdf",
+          "local": "audit/sources/cengiz_etal_2019_author.pdf",
+          "role": "UCL accepted manuscript including Appendix D, printed pp.82–87 / PDF pp.83–88; publisher appendix link expired, so exact published-appendix identity not verified"
+        },
+        {
+          "id": "repository",
+          "url": "https://doi.org/10.7910/DVN/TJCTC7",
+          "role": "Replication repository identified by published article; not executed"
+        }
+      ],
+      "extracted_protocol": [
+        {
+          "criterion": "data_and_population",
+          "fact": "CPS-MORG 1979–2016, excluding imputed wages and unreliable 1994–1995 interval; quarter-state wage-bin counts, sampling weights, QCEW benchmarking.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §II.C pp.1419–1421"
+        },
+        {
+          "criterion": "treatment_path",
+          "fact": "138 state increases, at least $0.25 and 2% directly affected; federal increases excluded as focal events but controlled; repeated increases occur.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §II.B p.1414 fn3; p.1424 fn18"
+        },
+        {
+          "criterion": "target_and_aggregation",
+          "fact": "Sum missing and excess jobs locally around new minimum; average five post-years, normalize by pretreatment employment and affected share.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §II.B pp.1417–1419, eq.(2)"
+        },
+        {
+          "criterion": "estimation_and_baseline",
+          "fact": "Event years −3 through 4; post estimates subtract year −1. State×bin and period×bin effects; controls for small/federal events; population weights, state clusters.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main eq.(1) pp.1415–1417; Table I notes pp.1428–1429"
+        },
+        {
+          "criterion": "identifying_claim",
+          "fact": "Untreated wage-frequency distributions move in parallel. Leads and upper-tail outcomes are diagnostics.",
+          "evidence_type": "author_identification_assumption",
+          "provenance": "main §II.B p.1416"
+        },
+        {
+          "criterion": "clean_comparisons",
+          "fact": "Event-specific controls lack nontrivial increases throughout eight-year window; other-event controls retained.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "main §III.C p.1444 eq.(4)"
+        },
+        {
+          "criterion": "stacked_robustness",
+          "fact": "Stack-specific fixed effects, manual population-weighted averaging, full-five-year-support restriction; single-event Ferman–Pinto inference.",
+          "evidence_type": "observable_design_choice",
+          "provenance": "accepted appendix D eqs.(D.6)–(D.7), pp.82–83; Table D.1 p.87"
+        },
+        {
+          "criterion": "stacked_inference_reporting",
+          "fact": "Table D.1 notes event×state clusters; Figure D.3 states state clustering.",
+          "evidence_type": "reporting_ambiguity",
+          "provenance": "accepted appendix pp.86–87 / PDF pp.87–88"
+        }
+      ],
+      "contract_audit": [
+        {
+          "criterion": "binary_absorbing_ATT_contract",
+          "status": "requires_restriction",
+          "reason": "Repeated policy doses/events are not a single absorbing binary adoption. Automatic first-treatment routing discards relevant treatment history."
+        },
+        {
+          "criterion": "event_specific_comparisons",
+          "status": "documented_compatible",
+          "reason": "Explicit clean-control windows fit an event-specific comparison contract; previously higher wage floors are not equivalent to never-treated units."
+        },
+        {
+          "criterion": "heterogeneous_effects",
+          "status": "requires_restriction",
+          "reason": "Pooled baseline needs an explicit regression estimand or effect restrictions. Reported clean-control, manual-aggregation alternatives support compatibility; they do not prove pooled weights target an arbitrary ATT."
+        },
+        {
+          "criterion": "aggregation",
+          "status": "documented_compatible",
+          "reason": "Five-year summaries and normalizations are documented. A certificate must separately encode wage cutoff, event weights, support, and affected-worker interpretation."
+        },
+        {
+          "criterion": "anticipation",
+          "status": "assumption_unresolved",
+          "reason": "Lead diagnostics do not establish zero anticipation; implement announcement/effective-date and carryover declarations."
+        },
+        {
+          "criterion": "identification",
+          "status": "assumption_unresolved",
+          "reason": "Distributional parallel trends, consistency, no cross-state contamination, and limits of upper-tail effects remain substantive assumptions."
+        },
+        {
+          "criterion": "inference",
+          "status": "reporting_ambiguity",
+          "reason": "Baseline state clustering matches intervention. Repeated original states across stacks require covariance accounting; reconcile appendix event×state versus state language with code before certification."
+        },
+        {
+          "criterion": "implementation",
+          "status": "implementation_unchecked",
+          "reason": "No code or data execution; event overlap, support, contamination windows, survey normalization, exact stack weights, and covariance calculations remain unchecked."
+        }
+      ],
+      "overall_verdict": "Conditional structural compatibility for an event-specific repeated-increase contract; a simple binary-absorbing DiD contract is inapplicable. Pooled estimand and stacked inference need explicit declarations/reconciliation. No demonstrated paper-wide design contradiction; no causal-truth or Lean pass.",
+      "routing_implication": "Use a repeated-treatment/event-specific adapter with explicit wage-distribution targets. A generic staggered binary ATT package call is insufficient without redesign and target clarification.",
+      "summary": "Published QJE 2019. Evaluated variants: pooled wage-bin event study and clean-control event-specific/stacked robustness. Repeated minimum-wage increases require a repeated-treatment contract; treating first increase as absorbing binary adoption changes the design. Event windows, baseline, local wage target, and manual aggregation are documented. Distributional parallel trends and spillover restrictions remain assumptions. Baseline pooled weights need an explicit estimand. Accepted-appendix table and figure use different clustering descriptions; repeated states across stacks require code inspection. Verdict: conditional compatibility for an event-specific contract, with estimand and inference declarations outstanding. No replication or Lean verification of this empirical design.",
+      "evaluated_variants": [
+        "Pooled wage-bin event-study baseline, published eq.(1)",
+        "Clean-control event-specific estimation, published eq.(4)",
+        "Pooled stacked and manual event aggregation, accepted Appendix D eqs.(D.6)–(D.7)/Table D.1"
+      ],
+      "source_links": [
+        {
+          "label": "Published eq.(1), p.1415",
+          "url": "https://www.russellsage.org/sites/default/files/Effects%20of%20Minimum%20Wage%20on%20Low-Wage%20Jobs.pdf#page=11"
+        },
+        {
+          "label": "Published clean-control construction and eq.(4), p.1444",
+          "url": "https://www.russellsage.org/sites/default/files/Effects%20of%20Minimum%20Wage%20on%20Low-Wage%20Jobs.pdf#page=40"
+        },
+        {
+          "label": "Accepted Appendix D eqs.(D.6)–(D.7), printed pp.82–83",
+          "url": "https://discovery.ucl.ac.uk/id/eprint/10072209/1/CDLZ_qje.pdf#page=83"
+        },
+        {
+          "label": "Accepted Appendix D Table D.1, printed p.87",
+          "url": "https://discovery.ucl.ac.uk/id/eprint/10072209/1/CDLZ_qje.pdf#page=88"
+        }
+      ]
+    }
+  ],
+  "replication_run": false,
+  "lean_compilation_run": false
+}

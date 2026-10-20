@@ -1,0 +1,709 @@
+{
+  "review_date": "2026-10-20",
+  "scope": "Targeted primary-source evidence scan for complex and recent DiD designs; not an exhaustive systematic review and not yet a theorem-by-theorem audit.",
+  "evidence_standard": "Publisher, arXiv author submissions, author sites, and author software documentation. Search-result snippets were followed to primary sources for main scope claims. Formal assumptions below are screening summaries, not substitute theorem statements.",
+  "design_lessons": [
+    "Distinguish a paper's identification theorem from the scope actually implemented by a particular software version.",
+    "Separate untestable identifying restrictions, empirically checkable data structure, numerical overlap diagnostics, and proved logical consequences.",
+    "An estimator may identify different effects for different paths, doses, cohorts, exposure maps, or aggregation orders; a package name alone does not determine an estimand.",
+    "Not having never-treated units in staggered binary DiD is different from having no untreated observations at all at a target date, from universal positive doses, and from having no stayers.",
+    "Combining extensions is not automatically valid: continuous dose plus staggered timing plus changing composition plus interference requires an explicit joint theorem."
+  ],
+  "references": [
+    {
+      "id": "CGBS-continuous",
+      "title": "Difference-in-Differences with a Continuous Treatment",
+      "authors": [
+        "Brantly Callaway",
+        "Andrew Goodman-Bacon",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "date": "2024 NBER Working Paper 32117; author site currently lists forthcoming American Economic Review",
+      "status": "Forthcoming journal article, according to author publication page; exact final publication metadata should be checked before bibliography lock",
+      "urls": [
+        "https://www.nber.org/papers/w32117",
+        "https://arxiv.org/abs/2107.02637",
+        "https://www.goodman-bacon.com/publications"
+      ],
+      "design": "Continuous or multivalued dose; initially untreated; extensions to staggered adoption with fixed dose after adoption.",
+      "estimand": "Dose-specific ATT-type level effects and causal response/derivative summaries; event-time and dose aggregations.",
+      "assumptions": "Generalized parallel trends identifies ATT-type effects. Causal comparison across dose groups or marginal causal responses generally requires stronger restrictions because dose-group selection can remain.",
+      "limitations": "Positive weights alone do not rescue linear TWFE interpretation. A causal derivative cannot be inferred from an ATT dose gradient under ordinary parallel trends.",
+      "software": [
+        "R contdid; author docs describe alpha status and currently exclude time-varying doses, covariates, repeated cross sections, and unbalanced panels."
+      ],
+      "software_urls": [
+        "https://bcallaway11.github.io/contdid/",
+        "https://github.com/bcallaway11/contdid"
+      ],
+      "lean_contract": "Require explicit level vs slope target, dose support, adoption date, fixed-dose path, comparison set, aggregation, and exact parallel-trends strength."
+    },
+    {
+      "id": "CGBS-eventstudies-2024",
+      "title": "Event Studies with a Continuous Treatment",
+      "authors": [
+        "Brantly Callaway",
+        "Andrew Goodman-Bacon",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "date": "2024",
+      "status": "Published, AEA Papers and Proceedings 114:601–605",
+      "urls": [
+        "https://www.aeaweb.org/articles?id=10.1257/pandp.20241047"
+      ],
+      "design": "Continuous treatment with event-time aggregation.",
+      "estimand": "Continuous-treatment event-study summaries.",
+      "assumptions": "Builds on continuous-treatment identification; aggregation does not replace the underlying dose-specific assumptions.",
+      "limitations": "Event-time composition and dose aggregation must be stated.",
+      "software": [
+        "R contdid"
+      ],
+      "software_urls": [
+        "https://bcallaway11.github.io/contdid/"
+      ],
+      "lean_contract": "Keep event-time weighting over doses and cohorts explicit."
+    },
+    {
+      "id": "dCDH-intertemporal-2026",
+      "title": "Difference-in-Differences Estimators of Intertemporal Treatment Effects",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille"
+      ],
+      "date": "2026",
+      "status": "Published, Review of Economics and Statistics 108(4):863–880; earlier 2022 working paper",
+      "urls": [
+        "https://www.nber.org/papers/w29873",
+        "https://arxiv.org/abs/2007.04267"
+      ],
+      "design": "Nonbinary and/or nonabsorbing treatment, possibly changing repeatedly; dynamic effects of current and lagged treatment.",
+      "estimand": "Event-study effects of exposure to weakly higher dose for a specified horizon; normalized weighted current/lag effects and cumulative effect per dose.",
+      "assumptions": "Parallel trends and no anticipation for eligible switcher/not-yet-switcher comparisons, with comparison groups sharing baseline dose. Particular options change assumptions.",
+      "limitations": "Path effects and normalized effects are distinct. Eligible horizons depend on clean controls; paths moving above and below baseline need special handling.",
+      "software": [
+        "R/Stata did_multiplegt_dyn; author ecosystem also advertises Python ports, which should be version-verified individually."
+      ],
+      "software_urls": [
+        "https://github.com/Credible-Answers/did_multiplegt_dyn",
+        "https://credible-answers.github.io/"
+      ],
+      "lean_contract": "Encode baseline dose, first switch, direction, dynamic horizon, comparison eligibility, carryover restrictions, normalization, and path exclusions."
+    },
+    {
+      "id": "dCDH-dyn-guide-2025",
+      "title": "Using did_multiplegt_dyn to Estimate Event-Study Effects in Complex Designs: Overview, and Four Examples Based on Real Datasets",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Diego Ciccia",
+        "Felix Knau",
+        "Mélitine Malézieux",
+        "Doulo Sow",
+        "David Arboleda",
+        "Romain Angotti",
+        "Xavier D’Haultfœuille",
+        "Bingxue Li",
+        "Henri Fabre",
+        "Anzony Quispe"
+      ],
+      "date": "2025-10-22",
+      "status": "Working paper / software exposition",
+      "urls": [
+        "https://arxiv.org/abs/2510.19426"
+      ],
+      "design": "Binary switches on/off; continuous absorbing; discrete dose increases/decreases; two ordered absorbing treatments.",
+      "estimand": "Worked examples of intertemporal estimands.",
+      "assumptions": "Inherits the intertemporal framework; multiple-treatment example has ordering structure rather than arbitrary joint policies.",
+      "limitations": "Worked examples do not establish unrestricted support for every combination of extensions.",
+      "software": [
+        "did_multiplegt_dyn"
+      ],
+      "software_urls": [
+        "https://github.com/Credible-Answers/did_multiplegt_dyn"
+      ],
+      "lean_contract": "Good source for executable valid/invalid design fixtures and configuration contracts."
+    },
+    {
+      "id": "dCDHPSS-stayers-2026",
+      "title": "Difference-in-Differences Estimators for Treatments Continuously Distributed at Every Period",
+      "alternate_title": "Difference-in-Differences for Continuous Treatments and Instruments with Stayers",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille",
+        "Félix Pasquier",
+        "Doulo Sow",
+        "Gonzalo Vazquez-Bare"
+      ],
+      "date": "arXiv v7, 2026-07-22",
+      "status": "Working paper; author site says revision requested at Quantitative Economics",
+      "urls": [
+        "https://arxiv.org/abs/2201.06898",
+        "https://sites.google.com/site/clementdechaisemartin/"
+      ],
+      "design": "Static continuous treatment in every period; switchers compared with stayers at same baseline treatment; IV extension.",
+      "estimand": "Average slope and dose-change-weighted average slope across switchers; IV-related counterpart.",
+      "assumptions": "Baseline-dose conditional parallel trends, stayers and relevant common support; static effects (past treatments do not affect current outcome) for software.",
+      "limitations": "This is not the dynamic path-effect framework; small treatment changes can inflate average-slope variance.",
+      "software": [
+        "R/Stata did_multiplegt_stat"
+      ],
+      "software_urls": [
+        "https://github.com/Credible-Answers/did_multiplegt_stat"
+      ],
+      "lean_contract": "Check at least one switcher/stayer period pair, baseline support, static-effect declaration, AS vs WAS target, instrument restrictions when relevant."
+    },
+    {
+      "id": "dCDHV-no-stayers-2024",
+      "title": "Difference-in-Difference Estimators with Continuous Treatments and No Stayers",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille",
+        "Gonzalo Vazquez-Bare"
+      ],
+      "date": "2024",
+      "status": "Published, AEA Papers and Proceedings 114:610–613",
+      "urls": [
+        "https://arxiv.org/abs/2402.05432",
+        "https://gvazquezbare.github.io/papers/Chaisemartin-DHaultfoeuille-VazquezBare_2024_AEAPP.pdf"
+      ],
+      "design": "Continuous treatment changes for every unit between periods.",
+      "estimand": "Treatment slopes under continuous-treatment DiD restrictions.",
+      "assumptions": "Quasi-stayer/nonparametric continuity conditions or additional parametric restrictions, depending on estimator.",
+      "limitations": "Absence of exact stayers cannot be silently handled by a method requiring them. Need detailed full-paper theorem audit before adapter certification.",
+      "software": [
+        "Author replication package linked from de Chaisemartin’s research site; no general maintained R/Python adapter verified in this scan."
+      ],
+      "software_urls": [
+        "https://sites.google.com/site/clementdechaisemartin/"
+      ],
+      "lean_contract": "Separate exact stayers, changes arbitrarily close to zero, and parametric extrapolation cases."
+    },
+    {
+      "id": "dCCDHKnau-no-untreated-2026",
+      "title": "Difference-in-Differences Estimators When No Unit Remains Untreated",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Diego Ciccia",
+        "Xavier D’Haultfœuille",
+        "Felix Knau"
+      ],
+      "date": "arXiv v8, 2026-10-12",
+      "status": "Working paper; previously circulated as Two-way Fixed Effects and Differences-in-Differences Estimators in Heterogeneous Adoption Designs",
+      "urls": [
+        "https://arxiv.org/abs/2405.04465"
+      ],
+      "design": "All units untreated initially, then all receive heterogeneous positive doses; quasi-untreated units have doses near zero.",
+      "estimand": "Weighted average treatment effect per unit of treatment.",
+      "assumptions": "Parallel trends plus local-to-zero dose support and regularity for nonparametric identification.",
+      "limitations": "Latest v8 abstract is narrower than some earlier abstracts that discuss no-quasi-untreated estimators. Pin v8 and audit its actual theorem; do not recycle old scope.",
+      "software": [
+        "No maintained general R/Python route verified here."
+      ],
+      "software_urls": [],
+      "lean_contract": "Distinguish no never-treated cohort from universal positive treatment at all post periods; encode lower dose support and local continuity."
+    },
+    {
+      "id": "dCDH-several-2023",
+      "title": "Two-way Fixed Effects and Differences-in-Differences Estimators with Several Treatments",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille"
+      ],
+      "date": "2023",
+      "status": "Published, Journal of Econometrics; author site confirms publication",
+      "urls": [
+        "https://www.nber.org/papers/w30564",
+        "https://www.nber.org/papers/w30564.pdf",
+        "https://sites.google.com/site/clementdechaisemartin/"
+      ],
+      "design": "Several treatment variables in a TWFE regression.",
+      "estimand": "Alternative heterogeneity-robust treatment effects; decomposition shows own-treatment and cross-treatment contamination.",
+      "assumptions": "Parallel trends plus comparison restrictions needed to isolate one treatment while holding others suitably fixed.",
+      "limitations": "Adding all policy controls does not generally isolate each policy under heterogeneous effects; omitting another treatment can even reduce bias.",
+      "software": [
+        "Author replication package; did_multiplegt_dyn documentation provides bounded multiple-treatment cases rather than universal support."
+      ],
+      "software_urls": [
+        "https://github.com/Credible-Answers/did_multiplegt_dyn"
+      ],
+      "lean_contract": "Require joint policy paths and comparison invariance for other policies; do not infer causal interactions from arbitrary regression products."
+    },
+    {
+      "id": "OVS-DDD-2025",
+      "title": "Better Understanding Triple Differences Estimators",
+      "authors": [
+        "Marcelo Ortiz-Villavicencio",
+        "Pedro H. C. Sant’Anna"
+      ],
+      "date": "arXiv v3, 2025-07-18",
+      "status": "Working paper",
+      "urls": [
+        "https://arxiv.org/abs/2505.09942"
+      ],
+      "design": "Two-period or staggered DDD, with conditional/unconditional DDD parallel trends.",
+      "estimand": "Group-time eligible-treated ATT and event-study summaries.",
+      "assumptions": "DDD parallel trends conditional on appropriate covariates, no anticipation and eligibility/control restrictions with support.",
+      "limitations": "Difference of two covariate-adjusted DiDs and three-way FE are generally invalid. Pooling all not-yet-treated cohorts can bias staggered DDD.",
+      "software": [
+        "Author R triplediff; Python moderndid documents implementations, separately validate maintained version and authorship."
+      ],
+      "software_urls": [
+        "https://marcelortiz.com/triplediff/",
+        "https://moderndid.readthedocs.io/en/stable/background/tripledid.html"
+      ],
+      "lean_contract": "Model cohort, calendar time, eligibility, untreated/placebo cell, and exact comparison set; DDD is a separate theorem family."
+    },
+    {
+      "id": "Strezhnev-DDD-2023",
+      "title": "Decomposing Triple-Differences Regression under Staggered Adoption",
+      "authors": [
+        "Anton Strezhnev"
+      ],
+      "date": "arXiv v2, 2023-07-09",
+      "status": "Working paper; author site still lists working paper",
+      "urls": [
+        "https://arxiv.org/abs/2307.02735",
+        "https://www.antonstrezhnev.com/sitemap/"
+      ],
+      "design": "Staggered DDD with many placebo strata.",
+      "estimand": "Decomposition of three-way fixed-effects coefficient and clean-placebo imputation alternatives.",
+      "assumptions": "Causal interpretation of conventional regression requires strong homogeneity when placebo contrasts contain treated observations.",
+      "limitations": "A supposedly placebo stratum must truly be unaffected; decomposition is not itself identification validation.",
+      "software": [
+        "No general R/Python package verified in this scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Check clean placebo status and absence of forbidden treated comparisons."
+    },
+    {
+      "id": "Hsieh-stacked-DDD-2026",
+      "title": "Stacked Triple Differences",
+      "authors": [
+        "Meng Hsuan Hsieh"
+      ],
+      "date": "arXiv v2, 2026-05-18",
+      "status": "Working paper",
+      "urls": [
+        "https://arxiv.org/abs/2604.22982"
+      ],
+      "design": "Self-contained stacks of treated/clean comparison cohorts by eligible/ineligible strata.",
+      "estimand": "Positive cell-size-weighted stack-level conditional effects at event time, with alternative transparent weightings.",
+      "assumptions": "Pairwise parallel changes-in-trends, clean comparisons, and appropriate saturated stack fixed effects.",
+      "limitations": "Trades efficiency for transparency; stack composition and duplication alter target weighting unless controlled.",
+      "software": [
+        "No maintained general R/Python route verified here."
+      ],
+      "software_urls": [],
+      "lean_contract": "Certify stack construction, comparison eligibility, fixed-effect specification and aggregation weights."
+    },
+    {
+      "id": "Butts-spillovers-2023",
+      "title": "Difference-in-Differences Estimation with Spatial Spillovers",
+      "authors": [
+        "Kyle Butts"
+      ],
+      "date": "arXiv v3, 2023-06-10",
+      "status": "Working paper / preprint",
+      "urls": [
+        "https://arxiv.org/abs/2105.03737",
+        "https://www.kylebutts.com/files/Spillover.pdf"
+      ],
+      "design": "Geographic treatment with effects crossing treatment boundaries, including staggered timing.",
+      "estimand": "Direct/total treatment and spillover effects under explicit exposure structure.",
+      "assumptions": "Spillover-aware parallel trends plus restrictions allowing unaffected comparisons and exposure classification.",
+      "limitations": "Control contamination and spillovers received by treated units are separate bias sources; spatial distance choice is substantive.",
+      "software": [
+        "No dedicated maintained R/Python estimator package verified in this scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Require exposure map/radius, control exposure, direct vs total effect, and interference scope."
+    },
+    {
+      "id": "Xu-interference-2025",
+      "title": "Difference-in-Differences with Interference",
+      "authors": [
+        "Ruonan Xu"
+      ],
+      "date": "2026-09; earlier arXiv v6, 2025-01-29",
+      "status": "Published, Journal of Econometrics 257:106304, DOI 10.1016/j.jeconom.2026.106304; author site confirms publication",
+      "urls": [
+        "https://arxiv.org/abs/2306.12003",
+        "https://xuruonan.weebly.com/",
+        "https://doi.org/10.1016/j.jeconom.2026.106304"
+      ],
+      "design": "Neighborhood interference.",
+      "estimand": "Direct average treatment effect on treated in the published abstract; earlier arXiv abstract also discusses average spillover effects.",
+      "assumptions": "Modified parallel trends and explicit interference/exposure structure; DR nuisance estimation.",
+      "limitations": "Published version emphasizes spatially correlated assignment and finite-population conditional inference. Earlier arXiv abstract has somewhat different scope, so pin final paper.",
+      "software": [
+        "No maintained general R/Python route verified here."
+      ],
+      "software_urls": [],
+      "lean_contract": "Do not discharge no-interference automatically; record map correctness or relaxed-map theorem variant."
+    },
+    {
+      "id": "MealliViviens-unknown-interference-2026",
+      "title": "Difference-in-Differences in the Presence of Unknown Interference",
+      "authors": [
+        "Fabrizia Mealli",
+        "Javier Viviens"
+      ],
+      "date": "arXiv v3, 2026-07-20",
+      "status": "Working paper / technical note",
+      "urls": [
+        "https://arxiv.org/abs/2512.21176"
+      ],
+      "design": "DiD with unknown interference pattern.",
+      "estimand": "Contrast of causal effects; individual direct/spillover components require additional restrictions.",
+      "assumptions": "Different added restrictions yield different causal interpretations; no unrestricted recovery from vanilla DiD.",
+      "limitations": "Important unsupported-case output: ordinary DiD can identify only a contrast, not separate effects.",
+      "software": [
+        "No maintained R/Python route verified here."
+      ],
+      "software_urls": [],
+      "lean_contract": "Return underidentified components with explicit missing assumptions rather than a generic invalid/valid answer."
+    },
+    {
+      "id": "HettingerMitraLee-spillover-2025",
+      "title": "Policy effect evaluation under counterfactual neighbourhood intervention in the presence of spillover",
+      "authors": [
+        "Gary Hettinger",
+        "Nandita Mitra",
+        "Youjin Lee"
+      ],
+      "date": "Published online 2025; journal issue 189(1), 2026",
+      "status": "Published, Journal of the Royal Statistical Society Series A, 189(1):392 onward; DOI qnae153",
+      "urls": [
+        "https://academic.oup.com/jrsssa/article/189/1/392/8009195",
+        "https://arxiv.org/abs/2303.06227"
+      ],
+      "design": "Policy effects in hypothetical neighborhood treatment statuses when actual treated areas are surrounded by controls.",
+      "estimand": "Counterfactual policy effects under specified neighborhood interventions.",
+      "assumptions": "Spillover-aware identification and transport restrictions connecting neighboring controls to target counterfactual exposure; partial interference in discussed formulations.",
+      "limitations": "Observed direct effect is distinct from policy effect under an unobserved neighborhood intervention.",
+      "software": [
+        "No general maintained R/Python adapter verified in this scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Represent hypothetical neighborhood intervention and transport restrictions, not merely own-treatment flags."
+    },
+    {
+      "id": "CLO-QTT-2018",
+      "title": "Quantile treatment effects in difference in differences models under dependence restrictions and with only two time periods",
+      "authors": [
+        "Brantly Callaway",
+        "Tong Li",
+        "Tatsushi Oka"
+      ],
+      "date": "2018",
+      "status": "Published, Journal of Econometrics 206(2):395–413",
+      "urls": [
+        "https://arxiv.org/abs/1702.03618",
+        "https://bcallaway11.github.io/code/"
+      ],
+      "design": "Two-period distributional DiD with dependence restriction.",
+      "estimand": "Conditional quantile treatment effect on treated.",
+      "assumptions": "Conditional distributional DiD plus group-invariant copula between untreated change and initial untreated level.",
+      "limitations": "Mean parallel trends alone does not identify quantile effects; current qte ddid implementation requires panel observations.",
+      "software": [
+        "Author R qte ddid; modern API documentation says staggered timing through ptetools."
+      ],
+      "software_urls": [
+        "https://bcallaway11.github.io/qte/reference/ddid.html"
+      ],
+      "lean_contract": "Distinguish mean/distributional trends, group/time copula assumptions and QTT from quantile of individual treatment effects."
+    },
+    {
+      "id": "CL-QTT-2019",
+      "title": "Quantile treatment effects in difference in differences models with panel data",
+      "authors": [
+        "Brantly Callaway",
+        "Tong Li"
+      ],
+      "date": "2019",
+      "status": "Published, Quantitative Economics 10:1579–1618",
+      "urls": [
+        "https://onlinelibrary.wiley.com/doi/10.3982/QE935",
+        "https://bcallaway11.github.io/files/Callaway-Li-2019/panel-treatment-effects.pdf"
+      ],
+      "design": "At least three panel periods, two pre-treatment plus post.",
+      "estimand": "QTT and counterfactual untreated outcome distribution.",
+      "assumptions": "Distributional DiD and copula stability over time.",
+      "limitations": "Additional pre-period identifies dependence only under stability; it does not establish that stability empirically.",
+      "software": [
+        "R qte, current panel_qtt; historical panel.qtet"
+      ],
+      "software_urls": [
+        "https://bcallaway11.github.io/qte/reference/panel_qtt.html"
+      ],
+      "lean_contract": "Require panel structure, sufficient preperiods, copula-stability declaration and correct cohort-specific base periods."
+    },
+    {
+      "id": "LiLin-staggered-QTT-2024",
+      "title": "Identification of quantile treatment effects in difference-in-differences settings with staggered adoption",
+      "authors": [
+        "Xiaofeng Li",
+        "Lihua Lin"
+      ],
+      "date": "2024-08",
+      "status": "Published, Economics Letters 241:111792",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0165176524002763"
+      ],
+      "design": "Staggered distributional DiD, panel or repeated cross sections under paper's restrictions.",
+      "estimand": "Cohort-time QTT.",
+      "assumptions": "Distributional DiD and group-invariant copula restrictions.",
+      "limitations": "Paper warns that simply extending time-invariant copula arguments from Callaway–Li (2019) to staggered settings is difficult. Paper support and current qte panel-only ddid support must not be conflated.",
+      "software": [
+        "No direct author implementation verified here."
+      ],
+      "software_urls": [],
+      "lean_contract": "Use a separate staggered quantile theorem rather than treating ATT theorem as sufficient."
+    },
+    {
+      "id": "Ciaccio-distributional-2025",
+      "title": "Distributional Difference-in-Differences Models with Multiple Time Periods",
+      "authors": [
+        "Andrea Ciaccio"
+      ],
+      "date": "arXiv v2, 2025-05-21",
+      "status": "Working paper; initial 2024 version had Monte Carlo Analysis in title",
+      "urls": [
+        "https://arxiv.org/abs/2408.01208"
+      ],
+      "design": "Staggered adoption distributional effects.",
+      "estimand": "Counterfactual distribution, QTT and stochastic dominance summaries.",
+      "assumptions": "Generalizes Callaway–Li distributional setup; detailed theorem restrictions require full-text audit.",
+      "limitations": "Anonymously comparing outcome distributions does not identify distribution of individual effects without rank restrictions.",
+      "software": [
+        "No maintained general R/Python adapter verified in this scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Record anonymous distributional target, aggregation and rank assumptions separately."
+    },
+    {
+      "id": "SantAnnaXu-composition-2026",
+      "title": "Difference-in-Differences with compositional changes",
+      "authors": [
+        "Pedro H. C. Sant’Anna",
+        "Qi Xu"
+      ],
+      "date": "2026",
+      "status": "Published, Journal of Econometrics 253:106147",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0304407625002003",
+        "https://psantanna.com/files/DiD_CC.pdf",
+        "https://arxiv.org/abs/2304.13925"
+      ],
+      "design": "Repeated cross sections with time-varying covariate composition; extensions to overlapping cross sections.",
+      "estimand": "ATT with an explicit target population, efficient influence function and robust estimation.",
+      "assumptions": "Conditional DiD identification and overlap allowing composition changes; nuisance rate conditions for efficient inference.",
+      "limitations": "Assuming stationarity incorrectly biases familiar repeated-cross-section DR estimators; allowing unnecessary composition flexibility has efficiency costs.",
+      "software": [
+        "Author R compdid nonstationary repeated-cross-section ATT estimator and stationarity comparison."
+      ],
+      "software_urls": [
+        "https://psantanna.com/comp_did/"
+      ],
+      "lean_contract": "Record panel vs repeated vs overlapping sample, target period population, stationarity restriction and nuisance-rate/inference conditions."
+    },
+    {
+      "id": "ImaiKimWang-reversals-2023",
+      "title": "Matching Methods for Causal Inference with Time-Series Cross-Sectional Data",
+      "authors": [
+        "Kosuke Imai",
+        "In Song Kim",
+        "Erik Wang"
+      ],
+      "date": "2023",
+      "status": "Published, American Journal of Political Science 67(3):587–605",
+      "urls": [
+        "https://imai.sites.fas.harvard.edu/research/tscs/",
+        "https://imai.fas.harvard.edu/research/files/tscs.pdf"
+      ],
+      "design": "Binary treatment histories, potentially reversible, matching same calendar period and prespecified lag histories.",
+      "estimand": "Short- and longer-run treatment effects for matched treated observations.",
+      "assumptions": "History-conditional identification and covariate comparability for matched histories; carryover and future treatment paths depend on specified options.",
+      "limitations": "History lag length, trimming and no-treatment-reversal restrictions can change target population; matching balance is diagnostic, not proof of identification.",
+      "software": [
+        "Author R PanelMatch; 2025 Rauh–Kim–Imai arXiv software paper provides current exposition."
+      ],
+      "software_urls": [
+        "https://github.com/insongkim/PanelMatch",
+        "https://arxiv.org/abs/2503.02073"
+      ],
+      "lean_contract": "Explicit treatment-history window, future path policy, matching support and trimmed estimand."
+    },
+    {
+      "id": "AtheyImbens-CIC-2006",
+      "title": "Identification and Inference in Nonlinear Difference-in-Differences Models",
+      "authors": [
+        "Susan Athey",
+        "Guido W. Imbens"
+      ],
+      "date": "2006",
+      "status": "Published, Econometrica 74(2):431–497",
+      "urls": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2006.00668.x",
+        "https://scholar.harvard.edu/files/imbens/files/identification_and_inference_in_nonlinear_difference-in-differences_models.pdf"
+      ],
+      "design": "Changes-in-Changes; panels or repeated cross sections.",
+      "estimand": "Counterfactual outcome distributions, quantile and mean effects.",
+      "assumptions": "Scalar latent heterogeneity, monotonic outcome production, within-group time stability of latent distribution, and support restrictions; extensions have additional conditions.",
+      "limitations": "These are structural distributional assumptions, not ordinary additive mean parallel trends. Discrete outcomes require separate extension.",
+      "software": [
+        "R qte cic; author documentation now describes staggered support through ptetools."
+      ],
+      "software_urls": [
+        "https://bcallaway11.github.io/qte/reference/cic.html"
+      ],
+      "lean_contract": "Declare structural monotonicity, latent stationarity, support, outcome discreteness and the exact multi-period extension; do not infer these from passing pretrends."
+    },
+    {
+      "id": "dCDH-fuzzy-2018",
+      "title": "Fuzzy Differences-in-Differences",
+      "authors": [
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille"
+      ],
+      "date": "2018 issue; online 2017-08-28",
+      "status": "Published, Review of Economic Studies 85(2):999–1028",
+      "urls": [
+        "https://academic.oup.com/restud/article-abstract/85/2/999/4096388",
+        "https://arxiv.org/abs/1510.01757"
+      ],
+      "design": "Treatment rates increase by different amounts across groups, with imperfect compliance.",
+      "estimand": "Local treatment effects under specified fuzzy-DiD identification restrictions.",
+      "assumptions": "Usual outcome-DiD/treatment-DiD ratio needs treatment-effect stability across time and groups for LATE interpretation. Alternatives remove those effect restrictions when control-group treatment rate is stable, under their own identifying assumptions.",
+      "limitations": "A continuous treatment rate aggregating binary receipt differs from genuinely continuous individual dosage. A generic Wald ratio is not automatically LATE.",
+      "software": [
+        "Author Stata fuzzydid documented in 2019 Stata Journal 19(2):435–458; no maintained general R/Python implementation verified in this scan."
+      ],
+      "software_urls": [
+        "https://journals.sagepub.com/doi/10.1177/1536867X19854019"
+      ],
+      "lean_contract": "Separate encouragement/assignment from receipt, specify complier population, nonzero first stage, monotonicity, control uptake stability, and chosen fuzzy theorem."
+    },
+    {
+      "id": "Miyaji-staggered-IV-2026",
+      "title": "Instrumented Difference-in-Differences with Heterogeneous Treatment Effects",
+      "authors": [
+        "Sho Miyaji"
+      ],
+      "date": "arXiv v6, 2026-02-11; initial 2024-05-20",
+      "status": "Working paper",
+      "urls": [
+        "https://arxiv.org/abs/2405.12083",
+        "https://www.rieb.kobe-u.ac.jp/academic/ra/dp/English/DP2024-22.pdf"
+      ],
+      "design": "Staggered adoption of an instrument, with imperfect treatment compliance.",
+      "estimand": "Local average treatment effect on treated (LATET), with cohort-time extensions.",
+      "assumptions": "Instrument validity/monotonicity/relevance combined with DiD-type restrictions for outcome and first stage; exact version needs full theorem audit.",
+      "limitations": "Heterogeneity-robust estimator differs from conventional TWFE-IV; treatment timing and instrument timing are different objects.",
+      "software": [
+        "No maintained author R/Python package verified during short scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Model instrument-adoption cohort separately from receipt path; require outcome and first-stage comparison eligibility, exclusion, monotonicity and denominator support."
+    },
+    {
+      "id": "RaaschouPedersen-DR-IDID-2026",
+      "title": "Doubly Robust Instrumented Difference-in-Differences",
+      "authors": [
+        "Jonas Skjold Raaschou-Pedersen"
+      ],
+      "date": "2026-05-05",
+      "status": "Working paper, arXiv v1",
+      "urls": [
+        "https://arxiv.org/abs/2605.03699"
+      ],
+      "design": "Covariate-adjusted staggered instrument exposure, panel and repeated cross sections, never-exposed or not-yet-exposed controls.",
+      "estimand": "Local average treatment effect on treated (LATT).",
+      "assumptions": "IDiD identification restrictions plus nuisance remainder/rate conditions; Donsker or cross-fitting inference paths. One-sided compliance and absorbing receipt support a separate Bloom-type connection to cohort ATT.",
+      "limitations": "Doubly robust estimation does not eliminate identifying restrictions. Separate LATT, ATT and instrument intention-to-treat targets.",
+      "software": [
+        "Paper explicitly reports a Python implementation named idid; repository, release and exact supported features not independently verified in this short scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Require compliance target, instrument timing, first-stage strength/support, covariate overlap and the exact DR/DML nuisance conditions."
+    }
+  ],
+  "software_observations": [
+    {
+      "name": "contdid",
+      "url": "https://github.com/cran/contdid/blob/master/DESCRIPTION",
+      "version_observed": "0.1.1",
+      "publication_date": "2026-07-21",
+      "note": "CRAN manifest confirms release; author docs still alpha. Bind adapter to installed version and documented unsupported cases."
+    },
+    {
+      "name": "triplediff",
+      "url": "https://cran.mirror.garr.it/mirrors/CRAN/web/packages/triplediff/index.html",
+      "version_observed": "0.2.4",
+      "publication_date": "2026-06-13",
+      "note": "Author R package implements regression adjustment, IPW and DR DDD with conditional DDD parallel trends."
+    },
+    {
+      "name": "Credible Answers decision tool",
+      "url": "https://credible-answers.github.io/",
+      "note": "Existing author ecosystem includes ‘Which DiD should I use?’ router; relevant adjacent prior art for lean-did. Lean proof certificates could distinguish proposed project."
+    },
+    {
+      "name": "moderndid",
+      "url": "https://moderndid.readthedocs.io/en/stable/background/tripledid.html",
+      "note": "Python DDD documentation found. Treat as separate implementation requiring its own version/paper crosswalk; do not claim author-equivalent certification without audit."
+    },
+    {
+      "name": "qte",
+      "url": "https://bcallaway11.github.io/qte/",
+      "note": "Current author docs describe new unified snake_case interfaces and staggered support through ptetools. Legacy qte function names differ; pin API version."
+    }
+  ],
+  "remaining_audit_work": [
+    "Read exact formal assumptions, theorem statements, and appendices before certifying any complex adapter.",
+    "Verify final journal metadata for forthcoming continuous-treatment article and final page range of spillover policy paper.",
+    "Check direct author software and release manifests for complex designs; absence of verified package here does not mean no package exists.",
+    "Complete citation forward/backward search, databases and reproducible inclusion criteria before calling the eventual literature review comprehensive.",
+    "Explicit cross-product unsupported matrix: dynamic continuous treatment × interference × composition × DDD currently needs separate joint identification results."
+  ],
+  "flagged_not_citation_ready": [
+    {
+      "id": "Hounyo-aggregation-2026",
+      "title": "Distributional Difference-in-Differences: Aggregation Before or After Quantile Inversion?",
+      "authors": [
+        "Ulrich Hounyo"
+      ],
+      "date": "arXiv listing reports 2026-08-22, ID 2609.27944",
+      "status": "Working paper; bibliographic submission date and month-coded identifier appear inconsistent, so verify before citation lock",
+      "urls": [
+        "https://arxiv.org/abs/2609.27944"
+      ],
+      "design": "Aggregation across cohort-specific distributions in staggered DiD.",
+      "estimand": "Average of cohort QTTs versus quantile contrast of mixed cohort potential-outcome distributions.",
+      "assumptions": "Takes underlying cohort distributions/identification as inputs.",
+      "limitations": "Same weights can yield different targets and even different signs because quantile inversion is nonlinear.",
+      "software": [
+        "No maintained general R/Python adapter verified in this scan."
+      ],
+      "software_urls": [],
+      "lean_contract": "Aggregation order is part of estimand, not merely a presentation option."
+    }
+  ],
+  "additional_frontier_links": [
+    {
+      "title": "Triple Instrumented Difference-in-Differences",
+      "author": "Sho Miyaji",
+      "date": "2025-01-24",
+      "status": "Working paper",
+      "url": "https://arxiv.org/abs/2501.14405",
+      "note": "Triple Wald-DiD identifies local effect under monotonicity and common acceleration restrictions for both treatment and outcome; includes staggered instrument cases. Separate joint DDD×IV theorem."
+    },
+    {
+      "title": "Dynamic Difference-in-Differences with Interference",
+      "author": "Ruonan Xu",
+      "date": "2026-05",
+      "status": "Published, AEA Papers and Proceedings 116:58–63; author site confirms",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/pandp.20261108",
+      "note": "Primary paper to audit for joint dynamic×interference extension, beyond static exposure-map contracts."
+    }
+  ]
+}

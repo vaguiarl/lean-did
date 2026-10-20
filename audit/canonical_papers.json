@@ -1,0 +1,158 @@
+{
+  "schema_version": "0.1",
+  "audited_as_of": "2026-10-20",
+  "audit_type": "Primary-paper-to-proposed-contract audit; no Lean theorem or empirical causal assumption verified",
+  "scope": "Two purposively selected published empirical papers. Each paper contains multiple specifications; findings below identify the audited specification rather than assigning a universal paper-level causal verdict.",
+  "status_semantics": {
+    "structural_compatible_conditional_on_assumptions": "Reported design can instantiate the indicated mathematical template if explicitly listed assumptions and sampling/inference obligations are supplied.",
+    "unsupported_by_current_binary_absorbing_template": "The design needs a different theorem family; this is a coverage boundary, not evidence against the paper.",
+    "insufficient_reporting": "The inspected paper does not provide enough information to discharge this contract obligation.",
+    "requires_unverified_assumption": "The obligation is substantive and not established by source text or a passed diagnostic."
+  },
+  "papers": [
+    {
+      "id": "card_krueger_1994",
+      "audit_summary": "The NJ-versus-PA balanced-store comparison fits a basic binary 2x2 structure conditional on identifying assumptions. Its law was announced before baseline, so zero anticipation needs an explicit declaration. The paper's GAP regressions are a different, continuous-intensity specification. Missingness, closure treatment and target population must be fixed by specification. The inspected journal notes do not identify a policy-level uncertainty contract; few states require a suitable separate inference argument, not an automatic invalidity verdict. This source audit does not establish causal truth or full formal verification.",
+      "bibliography": {
+        "authors": ["David Card", "Alan B. Krueger"],
+        "year": 1994,
+        "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania",
+        "journal": "American Economic Review",
+        "volume": "84",
+        "issue": "4",
+        "pages": "772–793",
+        "publication_month": "September",
+        "published_status": "published journal article",
+        "stable_article_identifier": "https://www.jstor.org/stable/2118030"
+      },
+      "sources": [
+        {
+          "id": "ck94_published",
+          "url": "https://davidcard.berkeley.edu/papers/min-wage-ff-nj.pdf",
+          "type": "Author-hosted full published article",
+          "version_verified": "AER 84(4), September 1994, pp. 772–793; PDF contains cover and appended reference material",
+          "pagination": "Zero-based PDF page 1 is journal p. 772; zero-based PDF page 9 is journal p. 780.",
+          "read_locations": ["pp. 772–775, Introduction and Sections I–II", "pp. 778–783, Section III.A–C, equations (1a)–(1b), Tables 3–5"],
+          "direct_quotation_words_used": 0
+        },
+        {
+          "id": "ck94_metadata",
+          "url": "https://www.nber.org/papers/w4509",
+          "type": "Author/NBER working-paper record with published-version metadata",
+          "caution": "The 1993 working paper is a different version; design extraction uses the 1994 journal article."
+        }
+      ],
+      "audited_specification": {
+        "name": "NJ-versus-eastern-PA employment DiD; balanced-store version",
+        "source": "ck94_published",
+        "anchor": "Section III.A, pp. 778–780, Table 3 row 4; compare row 3's available-cell means",
+        "data_layout": {"value": "Restaurant panel; two survey waves; initial sample 410", "evidence": "stated", "anchor": "Section II, pp. 774–775, Table 1"},
+        "observation_unit": "restaurant",
+        "policy_assignment_unit": {"value": "state", "evidence": "inferred from the state law"},
+        "treatment": {"value": "NJ minimum-wage regime: $4.25 to $5.05 on April 1, 1992", "evidence": "stated", "anchor": "Section I, p. 773"},
+        "baseline": {"value": "February 15–March 4, 1992", "evidence": "stated", "anchor": "Table 1, p. 774"},
+        "post": {"value": "November 5–December 31, 1992", "evidence": "stated", "anchor": "Table 1, p. 774"},
+        "comparison": {"value": "eastern Pennsylvania stores; unchanged minimum wage", "evidence": "stated", "anchor": "Introduction, pp. 772–773; Section III.A"},
+        "outcome": {"value": "FTE employment: full-time including managers plus 0.5 times part-time", "evidence": "stated", "anchor": "Section II, p. 775; Table 3 notes, p. 780"},
+        "population_target": {"value": "Existing establishments; permanent closures retained as zero; new openings excluded", "evidence": "stated", "anchor": "Introduction p. 773; Section II p. 775"},
+        "target_translation": {"value": "ATT of the NJ policy on existing treated establishments, conditional on an explicit potential-outcomes contract", "evidence": "auditor interpretation; not the paper's formal notation"},
+        "covariates": {"value": "Table 4 alternatives: chain, company ownership; region dummies in GAP model", "evidence": "stated", "anchor": "Section III.B, equation (1a), pp. 779–781; Table 4"},
+        "aggregation": {"value": "Average store changes; sample and closure rule vary across rows", "evidence": "stated", "anchor": "Table 3 rows 3–5 and notes, p. 780"},
+        "inference_reporting": {"value": "SE and t statistics; state-cluster contract unspecified", "evidence": "stated SE; clustering unspecified", "anchor": "Section III.A, p. 778; Tables 3–5 notes"}
+      },
+      "criteria": [
+        {"criterion": "two_group_two_period_binary_design", "status": "structural_compatible_conditional_on_assumptions", "source": "ck94_published", "anchors": ["Section I, p. 773", "Table 1, p. 774", "Table 3, p. 780"], "reason": "One observed policy transition and a contemporaneous comparison support the basic 2x2 structure; staggered-TWFE contamination is not this specification's issue."},
+        {"criterion": "pre_and_post_comparison_support", "status": "structural_compatible_conditional_on_assumptions", "source": "ck94_published", "anchors": ["Table 3 row 4 and notes, p. 780"], "reason": "All four group-wave cells are reported. Actual unit IDs, missingness and exact balanced-sample counts still require replication data checks."},
+        {"criterion": "parallel_trends", "status": "requires_unverified_assumption", "evidence": "Identifying restriction inferred by auditor from comparative argument; no modern potential-outcomes statement", "source": "ck94_published", "anchors": ["Introduction, p. 773", "Section III.A, pp. 778–779"], "reason": "Substantive comparison and seasonal rationale do not establish counterfactual mean-change equality. The within-NJ high-wage comparison is a diagnostic, not a proof."},
+        {"criterion": "no_anticipation", "status": "insufficient_reporting", "source": "ck94_published", "anchors": ["Section I, p. 773", "Table 1, p. 774"], "reason": "Baseline predates implementation but follows legislation by roughly two years. A baseline marked untreated does not establish absence of anticipatory employment adjustment."},
+        {"criterion": "no_interference_or_explicit_exposure_mapping", "status": "requires_unverified_assumption", "source": "ck94_published", "anchors": ["Introduction, p. 773"], "reason": "The standard ATT mapping needs a specified policy counterfactual and an exclusion of relevant cross-store/cross-border exposure, or a separate interference theorem."},
+        {"criterion": "sample_and_aggregation_match_target", "status": "structural_compatible_conditional_on_assumptions", "source": "ck94_published", "anchors": ["Section II, p. 775", "Section III.A, pp. 778–780", "Table 3 notes"], "reason": "A certificate must select a row, missingness rule and target population. Available-cell means, balanced changes and closure recodings are different declared estimators."},
+        {"criterion": "reported_uncertainty_matches_assignment_and_dependence", "status": "insufficient_reporting", "source": "ck94_published", "anchors": ["Tables 3–5 notes, pp. 780–783"], "reason": "The inspected text does not state a state-level clustering or design-based uncertainty model. One treated policy unit and two states cannot automatically receive many-cluster inference merely because many stores were surveyed."},
+        {"criterion": "alternative_GAP_specification_fits_binary_ATT", "status": "unsupported_by_current_binary_absorbing_template", "source": "ck94_published", "anchors": ["Equation (1b), p. 779", "Table 4 columns iii–v, p. 780"], "reason": "The initial wage-gap regressor is continuous intensity and requires a separately stated dose-response target and restrictions; its slope is not automatically a binary-treatment ATT."}
+      ],
+      "decision": {
+        "main_design_status": "structural_compatible_conditional_on_assumptions",
+        "complete_protocol_status": "insufficient_reporting",
+        "lean_verified": false,
+        "causal_validity_established": false,
+        "candidate_theorem_family": "Canonical two-group/two-period panel ATT with explicit no-anticipation, parallel-trends, outcome/closure and sampling assumptions",
+        "literature_registry_links": ["core_did_evidence.json: abadie2005", "core_did_evidence.json: santanna_zhao2020", "root_did_evidence.json: few_changes, cluster_design"],
+        "candidate_backend": "DRDID for a suitably declared two-period panel; backend release, sample construction and specialized inference require separate checks",
+        "required_before_certificate": ["Resolve anticipation relative to law announcement and effective date", "Declare the exact comparison-specific parallel-trends and interference restrictions", "Freeze target, sample/missingness and closure rules", "Supply an appropriate uncertainty model for the policy-assignment and sampling design", "Audit data and exact implementation"]
+      }
+    },
+    {
+      "id": "duflo_2001",
+      "audit_summary": "This is a district-intensity-by-birth-cohort design using a single adult cross-section, with a separate IV analysis of schooling returns. Its main continuous-dose specification falls outside the proposed binary absorbing panel template. Older cohorts supply exposure comparisons, but the paper allows limited exposure among some older children. Cohort parallel trends, dose-response interpretation, wage selection, common equilibrium effects and IV exclusion need distinct contracts. Inspected table notes do not specify the dependence model. The appropriate outcome is unsupported coverage with unresolved obligations, not a finding that the published design is invalid.",
+      "bibliography": {
+        "authors": ["Esther Duflo"],
+        "year": 2001,
+        "title": "Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment",
+        "journal": "American Economic Review",
+        "volume": "91",
+        "issue": "4",
+        "pages": "795–813",
+        "publication_month": "September",
+        "published_status": "published journal article",
+        "doi": "10.1257/aer.91.4.795",
+        "publisher_url": "https://pubs.aeaweb.org/doi/10.1257/aer.91.4.795"
+      },
+      "sources": [
+        {
+          "id": "duflo01_published",
+          "url": "https://www.openphilanthropy.org/wp-content/uploads/Duflo01-1.pdf",
+          "type": "Full published journal article hosted in an external library; primary paper content",
+          "version_verified": "19 pages, journal pp. 795–813, with AER running headers",
+          "pagination": "Zero-based PDF page 0 is journal p. 795; PDF page 4 is p. 799.",
+          "read_locations": ["pp. 795–802, Sections I–II, equations (1)–(3), Tables 1–5", "pp. 805–809, Sections III–IV, equations (6)–(10), Table 7"],
+          "direct_quotation_words_used": 0
+        },
+        {
+          "id": "duflo01_publisher_metadata",
+          "url": "https://pubs.aeaweb.org/doi/10.1257/aer.91.4.795",
+          "type": "Publisher metadata; journal PDF endpoint unavailable in this browsing session"
+        },
+        {
+          "id": "duflo00_author_manuscript",
+          "url": "https://economics.mit.edu/sites/default/files/2022-08/Schooling%20and%20Labor%20Market%20Consequences%20of%20School.pdf",
+          "type": "Author-hosted earlier manuscript, 60 pages",
+          "caution": "Not used for journal equation/page anchors; its numbering and organization differ from the final publication."
+        }
+      ],
+      "audited_specification": {
+        "name": "School-construction intensity by district of birth interacted with birth cohort; education and wage reduced forms, plus separate schooling-IV analysis",
+        "source": "duflo01_published",
+        "data_layout": {"value": "1995 SUPAS cross-section, men born 1950–1972; 152,989 observations", "evidence": "stated", "anchor": "Section I.A, p. 796"},
+        "observation_unit": "individual",
+        "assignment_or_exposure_unit": {"value": "district of birth × cohort eligibility", "evidence": "stated", "anchor": "Section I.C, pp. 797–798"},
+        "treatment": {"value": "Schools planned per 1,000 children; 1973–1974 through 1978–1979 construction", "evidence": "stated", "anchor": "Section I, pp. 795–798; Table 4 heading"},
+        "baseline_comparison": {"value": "Ages 12–17 in 1974 versus exposed ages 2–6; unrestricted reference age 24; restricted reference ages 13–24", "evidence": "stated", "anchor": "Table 3 p. 798; equations (1)–(3), pp. 799–801"},
+        "calendar_observation_warning": "Cohort contrasts are not observed before/after outcomes for the same individuals; all adult outcomes are measured in 1995.",
+        "target": {"value": "School-dose effects on schooling/log wages; separate IV returns to schooling", "evidence": "stated", "anchor": "Sections II–IV; equation (1) p. 799; equation (8) p. 807"},
+        "covariates": {"value": "District/year-of-birth effects; cohort interactions with 1971 population/enrollment and water-sanitation program", "evidence": "stated", "anchor": "Equation (1) p. 799; Tables 4–5 notes, pp. 800–802"},
+        "aggregation": {"value": "Pooled young-cohort slope or separate age-intensity interactions", "evidence": "stated", "anchor": "Equations (1)–(3), pp. 799–801"},
+        "inference_reporting": {"value": "SE reported; dependence/cluster unit unspecified in inspected notes", "evidence": "SE stated; clustering unspecified", "anchor": "Tables 4–7 notes, pp. 800–808"}
+      },
+      "criteria": [
+        {"criterion": "binary_absorbing_panel_template", "status": "unsupported_by_current_binary_absorbing_template", "source": "duflo01_published", "anchors": ["Section I.A, p. 796", "Equation (1), p. 799"], "reason": "Continuous district dose and cohort eligibility in a single adult cross-section do not directly instantiate a binary staggered unit-panel ATT contract."},
+        {"criterion": "untreated_reference_and_exposure", "status": "requires_unverified_assumption", "source": "duflo01_published", "anchors": ["Section I.C, pp. 797–798", "Equation (3), p. 801"], "reason": "Older cohorts are the exposure reference; lower-dose regions are not zero-dose never-treated controls. The paper itself allows small old-cohort exposure from delayed entry/repetition. A formal exposure contract must record the approximation or use a different reference."},
+        {"criterion": "cohort_by_region_parallel_trends", "status": "requires_unverified_assumption", "evidence": "stated identifying restriction", "source": "duflo01_published", "anchors": ["Section I.C, p. 798", "Section II.A, p. 799"], "reason": "No omitted cohort-varying regional determinants correlated with intensity is substantive. Older-cohort placebo contrasts supply evidence but do not prove the post-reform restriction."},
+        {"criterion": "dose_slope_equals_ATT_or_causal_response", "status": "unsupported_by_current_binary_absorbing_template", "source": "duflo01_published", "anchors": ["Equation (1), p. 799", "Equations (2)–(3), pp. 800–801"], "reason": "Linear intensity coefficients need an explicit dose-response model and target. Generalized parallel trends alone does not automatically turn a cross-dose gradient into an average marginal causal response."},
+        {"criterion": "anticipation_and_untreated_cohort_counterfactual", "status": "insufficient_reporting", "source": "duflo01_published", "anchors": ["Section I.C, pp. 797–798"], "reason": "The paper explains age eligibility; it does not supply a modern explicit no-anticipation/exposure potential-outcomes contract. This is a specification obligation, not an observed violation."},
+        {"criterion": "total_program_effect_vs_relative_exposure_effect", "status": "requires_unverified_assumption", "source": "duflo01_published", "anchors": ["Section II.A, p. 800"], "reason": "The paper discusses common labor-market equilibrium effects. A region-relative exposure contrast must not be relabeled the total national policy effect without further restrictions."},
+        {"criterion": "schooling_IV_target_has_its_own_contract", "status": "unsupported_by_current_binary_absorbing_template", "source": "duflo01_published", "anchors": ["Section IV, pp. 806–807", "Section IV.D, p. 809"], "reason": "Returns to schooling require program exclusion and a treatment-response/IV interpretation beyond reduced-form DiD; wage-sample selection is an additional obligation explicitly investigated in the paper."},
+        {"criterion": "reported_uncertainty_matches_exposure_and_dependence", "status": "insufficient_reporting", "source": "duflo01_published", "anchors": ["Tables 4–7 notes, pp. 800–808"], "reason": "The inspected notes do not identify a cluster/dependence model. District/cohort exposure and many individual observations do not by themselves discharge an inference theorem."}
+      ],
+      "decision": {
+        "main_design_status": "unsupported_by_current_binary_absorbing_template",
+        "complete_protocol_status": "requires_separate_continuous_cohort_and_IV_contracts",
+        "lean_verified": false,
+        "causal_validity_established": false,
+        "candidate_theorem_family": "Cohort-by-region continuous-exposure DiD with explicit functional form and comparison assumptions; separate IV theorem for schooling returns",
+        "literature_registry_links": ["frontier_did_evidence.json: CGBS-continuous", "frontier_did_evidence.json: dCDH-fuzzy-2018", "root_did_evidence.json: idid, cluster_design"],
+        "candidate_backend": "No automatic route certified. Current contdid documentation excludes repeated cross-sections and covariates; a cohort cross-section with IV cannot be silently sent to its ordinary panel interface.",
+        "required_before_certificate": ["Define cohort pseudo-time and continuous exposure potential outcomes", "State dose-level versus slope estimand and identifying functional-form restrictions", "Select genuinely unexposed cohort reference or encode exposure leakage", "Separate reduced-form program effects, equilibrium effects and IV schooling returns", "Handle wage selection and specify sampling weights/dependence", "Audit data and implementation"]
+      }
+    }
+  ]
+}

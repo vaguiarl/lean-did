@@ -1,0 +1,160 @@
+{
+  "audit_date": "2026-10-20",
+  "scope": "Bounded primary-source audit of one published staggered-adoption empirical study, its published correction, and public author code. This is a design review, not a Lean certificate or computational replication. No data or estimator was executed. An acknowledged specification issue is distinguished from assumptions whose empirical truth cannot be certified.",
+  "status_legend": {
+    "documented": "Source makes the requested design feature explicit; this alone is not causal validation.",
+    "documented_issue": "A specific issue is established by a primary source, rather than inferred solely from estimator vintage.",
+    "conditional": "Compatible only under additional substantive or mathematical premises not verified in this audit.",
+    "requires_reconciliation": "A consequential ambiguity needs source/code/data reconciliation.",
+    "not_verified": "Outside the evidence or execution scope."
+  },
+  "papers": [
+    {
+      "id": "wood_tyler_papachristos_2020",
+      "title": "Procedural justice training reduces police use of force and complaints against officers",
+      "authors": ["George Wood", "Tom R. Tyler", "Andrew V. Papachristos"],
+      "publication": "Proceedings of the National Academy of Sciences 117(18), 9815-9821 (2020)",
+      "doi": "10.1073/pnas.1920671117",
+      "publication_status": "Published April 20, 2020; corrected June 28, 2021, in PNAS 118(27), e2110138118 (issue July 6).",
+      "design_family": "Staggered, absorbing officer training; original estimator is interactive fixed effects, not an ordinary TWFE treatment regression.",
+      "review_verdict": "The original specification has an author-acknowledged normalization/comparability issue and should not receive an unqualified pass. The correction repairs this specific issue, but remains conditional on identification, support, attrition, and inference assumptions. Neither version has been formally certified here.",
+      "sources": [
+        {
+          "id": "original",
+          "kind": "published full text, author-hosted PDF",
+          "url": "https://gwood.me/pubs/pdf/procedural_justice.pdf",
+          "locators": "First seven PDF pages are the original article (numbered 1 of 7 through 7 of 7); appended PDF pages 8-9 are the published correction. Original Results pp. 2-5; Materials and Methods p. 6, Eq. [1]."
+        },
+        {
+          "id": "correction",
+          "kind": "published correction",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2110138118",
+          "mirror": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8271802/",
+          "locators": "Correction p. 1, paragraphs 1-4; corrected Fig. 2 and caption p. 2. Also appended to the author-hosted original PDF."
+        },
+        {
+          "id": "reanalysis",
+          "kind": "author-coauthored research note, not treated as a separately peer-reviewed article",
+          "title": "Revised findings for Procedural justice training reduces police use of force and complaints against officers",
+          "authors": ["George Wood", "Tom R. Tyler", "Andrew V. Papachristos", "Jonathan Roth", "Pedro H. C. Sant'Anna"],
+          "url": "https://www.jonathandroth.com/assets/files/wood-et-al-revisited.pdf",
+          "version": "Author PDF dated October 8, 2020; published correction cites a 2021 SocArXiv version.",
+          "locators": "pp. 2-3, Specification error and Eq. (2); pp. 3-4, Revised estimates; pp. 5-7, Average and Dynamic effects; appendix contains original-time-window estimates."
+        },
+        {
+          "id": "original_code",
+          "kind": "public author repository, statically inspected",
+          "url": "https://github.com/george-wood/procedural_justice/tree/05bfca1676300bffaa5a4fa19d317e0e56d27532",
+          "commit": "05bfca1676300bffaa5a4fa19d317e0e56d27532",
+          "locators": "src/main/3_estimation.R:12-41; src/aux/functions.R:72-84, 138-163, 295-312, 334-338."
+        },
+        {
+          "id": "reanalysis_code",
+          "kind": "public author repository, statically inspected",
+          "url": "https://github.com/george-wood/procedural_justice_revisited/tree/935f57400e6433ad1759c2b3b5d15f0e769370c2",
+          "commit": "935f57400e6433ad1759c2b3b5d15f0e769370c2",
+          "locators": "src/analysis/3_panel.R:7-14, 56-68; src/analysis/4_did.R:21-44; src/_functions.R:65-90."
+        }
+      ],
+      "original_design": {
+        "target": "ATT per 100 officers/month; cumulative effect over 24 months.",
+        "outcomes": ["complaints", "sustained or settled complaints", "mandatory use-of-force reports"],
+        "sample": "8,618 serving officers; 8,480 trained within the principal outcome window. New recruits and unmatched officers excluded.",
+        "time": "January 2011-March 2016; sustained/settled outcomes end October 2015.",
+        "treatment": "One training day; absorbing trained status.",
+        "comparisons": "Pretreatment histories and not-yet-trained clusters; 22 clusters remain untreated within the principal window, 33 for sustained/settled outcomes.",
+        "estimator": "IFE Eq. [1], fitted to cluster-month counts; cross-validated factor count; estimates subsequently rescaled to officers.",
+        "inference": "2,000 block bootstraps at training-cluster level.",
+        "locators": "original pp. 2-3 and 6, Eq. [1], Table 1.",
+        "metadata_caveat": "Narrative describes 327 clusters, whereas Table 1 and Methods report 328; reconcile against the data before exact certification."
+      },
+      "criteria": [
+        {
+          "criterion": "target_and_unit_declaration",
+          "status": "documented",
+          "evidence": "Officer target and cluster-count estimating unit are separately specified.",
+          "sources": ["original:p6 Statistical Analysis"]
+        },
+        {
+          "criterion": "outcome_scale_and_comparison_compatibility_original",
+          "status": "documented_issue",
+          "evidence": "The correction states that later-trained clusters were smaller and outcomes declined secularly. Smaller cluster-count declines supplied counterfactual trends for larger earlier clusters, inflating the estimated training reduction.",
+          "sources": ["correction:p1 paragraphs 1-2", "reanalysis:pp2-3 Specification error"]
+        },
+        {
+          "criterion": "specific_issue_repaired_in_corrected_analysis",
+          "status": "documented",
+          "evidence": "Reanalysis moves to officer-month outcomes and Callaway-Sant'Anna cohort-time estimates with not-yet-treated controls. Current public code requests that control group explicitly.",
+          "sources": ["reanalysis:pp3-4", "reanalysis_code:src/analysis/4_did.R:21-30"]
+        },
+        {
+          "criterion": "staggered_support_and_aggregation",
+          "status": "conditional",
+          "evidence": "Corrected panel ends December 2016; all officers are then assigned training. Cohort-time support must stop where no eligible controls remain. The note reports simple, dynamic, calendar, and cohort aggregations; they are different targets, not interchangeable robustness labels.",
+          "sources": ["reanalysis:p4 Revised estimates", "reanalysis_code:src/analysis/4_did.R:34-44"],
+          "required_check": "Compute eligible controls and cohort composition at every reported horizon; record aggregation weights and the supported target population."
+        },
+        {
+          "criterion": "parallel_trends_or_factor_model_identification",
+          "status": "conditional",
+          "evidence": "Original method invokes an IFE counterfactual model. Corrected method invokes the C-S procedure. Neither invocation establishes the substantive untreated-outcome assumptions.",
+          "sources": ["original:p6 Eq.[1]", "reanalysis:p4"],
+          "required_check": "Declare the appropriate estimator-specific identification premises. A nonsignificant placebo cannot discharge a posttreatment counterfactual premise."
+        },
+        {
+          "criterion": "interference_and_anticipation",
+          "status": "conditional",
+          "evidence": "Original discussion explicitly entertains earlier-trained officers influencing later-trained officers before formal training.",
+          "sources": ["original:p5 Discussion"],
+          "required_check": "Choose and justify an exposure model or no-spillover restriction; untreated direct-treatment status alone does not establish unexposed controls. This is a disclosed possibility, not proof of actual spillovers."
+        },
+        {
+          "criterion": "balanced_panel_selection",
+          "status": "conditional",
+          "evidence": "Corrected main panel excludes 829 departing officers, leaving 7,785; original and revised samples and windows therefore differ.",
+          "sources": ["reanalysis:p4", "reanalysis_code:src/analysis/3_panel.R:66-68"],
+          "required_check": "State the resulting population and whether treatment affects departure; do not attribute all result changes solely to the estimator."
+        },
+        {
+          "criterion": "inference_and_multiple_comparisons",
+          "status": "not_verified",
+          "evidence": "Correction distinguishes pointwise from simultaneous dynamic intervals. Static revised code calls att_gt with bstrap=FALSE and separately calls did::mboot for dynamic bands.",
+          "sources": ["correction:p2 Fig.2 caption", "reanalysis_code:src/analysis/4_did.R:21-44", "reanalysis_code:src/_functions.R:65-90"],
+          "required_check": "Pin the historical did version and execute inference; assess officer dependence within training sessions/organizational units before certifying standard errors."
+        },
+        {
+          "criterion": "paper_code_treatment_clock",
+          "status": "requires_reconciliation",
+          "evidence": "Original code sets trained status after the calendar month of training. Revised code rounds dates to a month before defining the first treated period.",
+          "sources": ["original_code:src/aux/functions.R:84", "reanalysis_code:src/analysis/3_panel.R:11,61"],
+          "required_check": "Document the monthly exposure convention and sensitivity to partial-month exposure. Static inspection does not establish that either convention is erroneous."
+        },
+        {
+          "criterion": "lean_and_replication_certificate",
+          "status": "not_verified",
+          "evidence": "No corresponding Lean theorem, proof object, data audit, package execution, or reproduction was produced in this bounded audit."
+        }
+      ],
+      "corrected_findings": {
+        "use_of_force_swatt": {"estimate": -0.011, "ci95": [-0.020, -0.001], "unit": "uses per officer-month"},
+        "complaints_swatt": {"estimate": -0.005, "ci95": [-0.013, 0.003], "unit": "complaints per officer-month"},
+        "sustained_settled_swatt": {"description": "near zero", "ci95": [-0.002, 0.002], "unit": "complaints per officer-month"},
+        "interpretation": "Published correction supports a use-of-force reduction with uncertain magnitude; it does not provide statistically significant evidence for complaints or sustained/settled complaints. Failure to reject zero is not proof of zero effect.",
+        "source": "correction:p1 paragraphs 3-4"
+      },
+      "suggested_formal_obligations": [
+        "Distinguish count, rate, exposure denominator, analysis unit, and target unit as separate typed objects.",
+        "Require a theorem or explicit premise justifying transferring untreated changes across different exposure scales; post-estimation rescaling alone is insufficient.",
+        "Model eligible controls, support, and aggregation weights explicitly.",
+        "Keep substantive assumptions and diagnostics in different evidence classes.",
+        "Do not reject IFE merely because standard unconditional parallel trends is not assumed; route it to its own theorem family."
+      ],
+      "what_was_not_done": [
+        "No claim that IFE inherently fails when cluster sizes differ: the documented problem is application-specific, and a factor model can in principle encode size-scaled common trends.",
+        "No claim that staggered adoption or heterogeneity by itself invalidates the design.",
+        "No historical-publication code commit was authenticated; public current snapshots were inspected and pinned only for this review.",
+        "Bailey and Goodman-Bacon (2015) was located but not assigned a verdict because accessible full-text extraction failed within this bounded task."
+      ]
+    }
+  ]
+}

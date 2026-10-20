@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lean-DiD finite binary absorbing declaration, version 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_family", "anticipation", "cohorts", "targets"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "design_family": {"const": "binary_absorbing"},
+    "audit_level": {"enum": ["paper", "replication", "simulation"]},
+    "anticipation": {"type": "integer", "minimum": 0},
+    "cohorts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "adoption", "observed"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "adoption": {"type": ["integer", "null"]},
+          "observed": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}}
+        }
+      }
+    },
+    "targets": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["cohort", "baseline", "period"],
+        "properties": {
+          "cohort": {"type": "string"},
+          "baseline": {"type": "integer"},
+          "period": {"type": "integer"}
+        }
+      }
+    },
+    "provenance": {"type": "array"},
+    "assumptions": {"type": "array"}
+  }
+}

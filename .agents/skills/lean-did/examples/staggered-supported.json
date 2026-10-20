@@ -1,0 +1,366 @@
+{
+  "schema_version": "0.1",
+  "design_family": "binary_absorbing",
+  "anticipation": 1,
+  "cohorts": [
+    {
+      "id": "A_2013",
+      "adoption": 2013,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "B_2015",
+      "adoption": 2015,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "C_2017",
+      "adoption": 2017,
+      "observed": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "D_2019",
+      "adoption": 2019,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "E_2021",
+      "adoption": 2021,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "F_2024",
+      "adoption": 2024,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "N_never",
+      "adoption": null,
+      "observed": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "id": "S_never_late_sample",
+      "adoption": null,
+      "observed": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "cohort": "A_2013",
+      "baseline": 2011,
+      "period": 2013
+    },
+    {
+      "cohort": "A_2013",
+      "baseline": 2011,
+      "period": 2014
+    },
+    {
+      "cohort": "A_2013",
+      "baseline": 2011,
+      "period": 2015
+    },
+    {
+      "cohort": "A_2013",
+      "baseline": 2011,
+      "period": 2016
+    },
+    {
+      "cohort": "A_2013",
+      "baseline": 2011,
+      "period": 2017
+    },
+    {
+      "cohort": "A_2013",
+      "baseline": 2011,
+      "period": 2018
+    },
+    {
+      "cohort": "B_2015",
+      "baseline": 2013,
+      "period": 2015
+    },
+    {
+      "cohort": "B_2015",
+      "baseline": 2013,
+      "period": 2016
+    },
+    {
+      "cohort": "B_2015",
+      "baseline": 2013,
+      "period": 2017
+    },
+    {
+      "cohort": "B_2015",
+      "baseline": 2013,
+      "period": 2018
+    },
+    {
+      "cohort": "B_2015",
+      "baseline": 2013,
+      "period": 2019
+    },
+    {
+      "cohort": "B_2015",
+      "baseline": 2013,
+      "period": 2020
+    },
+    {
+      "cohort": "C_2017",
+      "baseline": 2015,
+      "period": 2017
+    },
+    {
+      "cohort": "C_2017",
+      "baseline": 2015,
+      "period": 2018
+    },
+    {
+      "cohort": "C_2017",
+      "baseline": 2015,
+      "period": 2019
+    },
+    {
+      "cohort": "C_2017",
+      "baseline": 2015,
+      "period": 2020
+    },
+    {
+      "cohort": "C_2017",
+      "baseline": 2015,
+      "period": 2021
+    },
+    {
+      "cohort": "C_2017",
+      "baseline": 2015,
+      "period": 2022
+    },
+    {
+      "cohort": "D_2019",
+      "baseline": 2017,
+      "period": 2019
+    },
+    {
+      "cohort": "D_2019",
+      "baseline": 2017,
+      "period": 2020
+    },
+    {
+      "cohort": "D_2019",
+      "baseline": 2017,
+      "period": 2021
+    },
+    {
+      "cohort": "D_2019",
+      "baseline": 2017,
+      "period": 2022
+    },
+    {
+      "cohort": "D_2019",
+      "baseline": 2017,
+      "period": 2023
+    },
+    {
+      "cohort": "D_2019",
+      "baseline": 2017,
+      "period": 2024
+    },
+    {
+      "cohort": "E_2021",
+      "baseline": 2019,
+      "period": 2021
+    },
+    {
+      "cohort": "E_2021",
+      "baseline": 2019,
+      "period": 2022
+    },
+    {
+      "cohort": "E_2021",
+      "baseline": 2019,
+      "period": 2023
+    },
+    {
+      "cohort": "E_2021",
+      "baseline": 2019,
+      "period": 2024
+    },
+    {
+      "cohort": "E_2021",
+      "baseline": 2019,
+      "period": 2025
+    },
+    {
+      "cohort": "E_2021",
+      "baseline": 2019,
+      "period": 2026
+    },
+    {
+      "cohort": "F_2024",
+      "baseline": 2022,
+      "period": 2024
+    },
+    {
+      "cohort": "F_2024",
+      "baseline": 2022,
+      "period": 2025
+    },
+    {
+      "cohort": "F_2024",
+      "baseline": 2022,
+      "period": 2026
+    }
+  ],
+  "provenance": [
+    {
+      "kind": "synthetic",
+      "description": "33 supported cells from the initial pilot, 264 candidates, 98 eligible links."
+    }
+  ],
+  "assumptions": [
+    {
+      "name": "binary_absorbing_treatment",
+      "status": "declared_only"
+    },
+    {
+      "name": "one_period_anticipation_bound",
+      "status": "declared_only"
+    }
+  ]
+}

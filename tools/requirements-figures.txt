@@ -1,0 +1,3 @@
+# Optional publication figure dependencies; the verifier needs neither package.
+matplotlib==3.10.7
+numpy==2.5.4

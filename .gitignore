@@ -1,0 +1,26 @@
+# Local source downloads and rendering intermediates
+/audit/sources/
+/tmp/
+/output/
+/artifacts/
+/audit/build_audit_report.py
+/build_review.py
+
+# Research originals are preserved locally; public copies live in research/evidence.
+/core_did_evidence.json
+/frontier_did_evidence.json
+/root_did_evidence.json
+/formal_design_evidence.json
+
+# Compiled Lean and Python files
+*.olean
+*.ilean
+*.c
+*.o
+.lake/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+.env.*

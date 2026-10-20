@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+# Matplotlib emits whitespace inside generated SVG path data.
+docs/assets/*.svg -whitespace

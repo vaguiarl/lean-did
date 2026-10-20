@@ -1,0 +1,43 @@
+name: Verify Lean-DiD
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install pinned elan
+        shell: bash
+        run: |
+          curl --fail --location --silent --show-error \
+            https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$RUNNER_TEMP/elan.tar.gz"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/elan-installer"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan-installer"
+          "$RUNNER_TEMP/elan-installer/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned Lean
+        run: elan toolchain install leanprover/lean4:v4.35.0
+
+      - name: Run regression and integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify supported staggered declaration
+        run: >-
+          python3 .agents/skills/lean-did/scripts/verify_design.py
+          .agents/skills/lean-did/examples/staggered-supported.json
+          --output-dir artifacts/supported
+
+      - name: Verify simulated potential-outcome comparisons
+        run: python3 simulation/run_simulation.py --output-dir artifacts/complex-simulation
