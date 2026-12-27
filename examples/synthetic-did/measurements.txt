@@ -1,0 +1,41 @@
+Apple M1
+rustc 1.90.0 (1159e78c4 2025-09-14)
+66a94fdefc40b019598cd6cbded51ea061c1f136b4dbe3ef059d7dc7cdf5a04c  ../sd-analytic-run/panel.csv
+synthetic fallback: candidate=[1.4523809523809523, -0.45238095238095233], returned=[0.9999999999999998, 0.0], reference-identical=true
+never: donors=309 reference_effect=-5.2132574191674497e-3 analytical_effect=-5.2132574191667835e-3 prior_effect_error=6.661e-16 uniform_same_time=-5.2132574191612324e-3 uniform_minus_sdid=5.5511151231257827e-15
+  donor_maxdiff=2.385e-17 objective_reference=1.6950466183740104e-3 objective_analytical=1.6950466183740113e-3 objective_diff=8.674e-19 time_weights=[0.014453684420859855, 0.24470192644354327, 0.7408443891355969]
+  reference: unit_gap=8.197e-17 time_gap=3.482e-13 unit_sum_error=2.220e-16 time_sum_error=0.000e0 unit_min=2.299e-3 time_min=1.445e-2
+  analytical: unit_gap=2.038e-17 time_gap=3.482e-13 unit_sum_error=2.220e-16 time_sum_error=0.000e0 unit_min=2.299e-3 time_min=1.445e-2
+  fixed_design: targets=256 direct=141 scan=32 active=83 projected_fallback=0 max_effect_error=1.256e-14 max_weight_error=8.587e-17 max_objective_error=4.337e-18 max_gap=2.025e-16 max_sum_error=1.332e-15
+  batch256_projected_scan_vs_guard_control: reference_us=50493.250000 analytical_us=50948.791000 median_ratio=0.9911 paired_median_speedup=1.0016 repeats=1 batches=15
+  batch256_projected_scan_vs_small_guard: reference_us=51640.125000 analytical_us=1093.500000 median_ratio=47.2246 paired_median_speedup=47.5516 repeats=1 batches=15
+  batch256_small_scan_vs_small_guard: reference_us=1142.167000 analytical_us=1076.167000 median_ratio=1.0613 paired_median_speedup=1.0485 repeats=1 batches=15
+  full_fit: reference_us=421.746350 analytical_us=39.697400 median_ratio=10.6240 paired_median_speedup=10.5445 repeats=80 batches=15
+  donor_only: reference_us=381.396350 analytical_us=13.566675 median_ratio=28.1127 paired_median_speedup=28.1227 repeats=80 batches=15
+future2007: donors=131 reference_effect=2.7295839940151279e-2 analytical_effect=2.7295839940150057e-2 prior_effect_error=-1.221e-15 uniform_same_time=2.6485827086326852e-2 uniform_minus_sdid=-8.1001285382320543e-4
+  donor_maxdiff=4.684e-17 objective_reference=3.2357858917542097e-3 objective_analytical=3.2357858917542079e-3 objective_diff=-1.735e-18 time_weights=[0.0, 0.26820937433882724, 0.7317906256611728]
+  reference: unit_gap=2.567e-16 time_gap=5.584e-14 unit_sum_error=0.000e0 time_sum_error=0.000e0 unit_min=3.158e-3 time_min=0.000e0
+  analytical: unit_gap=1.821e-17 time_gap=5.584e-14 unit_sum_error=1.110e-16 time_sum_error=0.000e0 unit_min=3.158e-3 time_min=0.000e0
+  fixed_design: targets=256 direct=141 scan=49 active=66 projected_fallback=0 max_effect_error=6.748e-15 max_weight_error=9.194e-17 max_objective_error=5.204e-18 max_gap=5.464e-17 max_sum_error=7.772e-16
+  batch256_projected_scan_vs_guard_control: reference_us=17073.666000 analytical_us=17000.958000 median_ratio=1.0043 paired_median_speedup=1.0030 repeats=1 batches=15
+  batch256_projected_scan_vs_small_guard: reference_us=17036.875000 analytical_us=367.083000 median_ratio=46.4115 paired_median_speedup=46.5358 repeats=1 batches=15
+  batch256_small_scan_vs_small_guard: reference_us=384.500000 analytical_us=365.000000 median_ratio=1.0534 paired_median_speedup=1.0584 repeats=1 batches=15
+  full_fit: reference_us=226.696350 analytical_us=17.196362 median_ratio=13.1828 paired_median_speedup=13.3331 repeats=80 batches=15
+  donor_only: reference_us=216.200000 analytical_us=5.822913 median_ratio=37.1292 paired_median_speedup=37.0898 repeats=80 batches=15
+combined: donors=440 reference_effect=4.1270772477959294e-3 analytical_effect=4.1270772477962625e-3 prior_effect_error=3.331e-16 uniform_same_time=4.1270772477808304e-3 uniform_minus_sdid=-1.5432100042289676e-14
+  donor_maxdiff=8.240e-17 objective_reference=1.1167700807127136e-3 objective_analytical=1.1167700807127102e-3 objective_diff=-3.469e-18 time_weights=[0.0109432719479562, 0.24985724297252337, 0.7391994850795205]
+  reference: unit_gap=5.963e-16 time_gap=2.544e-12 unit_sum_error=6.661e-16 time_sum_error=0.000e0 unit_min=2.054e-3 time_min=1.094e-2
+  analytical: unit_gap=3.730e-17 time_gap=2.544e-12 unit_sum_error=8.882e-16 time_sum_error=0.000e0 unit_min=2.054e-3 time_min=1.094e-2
+  fixed_design: targets=256 direct=124 scan=61 active=71 projected_fallback=0 max_effect_error=1.217e-14 max_weight_error=1.321e-16 max_objective_error=4.554e-18 max_gap=1.613e-16 max_sum_error=1.554e-15
+  batch256_projected_scan_vs_guard_control: reference_us=71513.291000 analytical_us=71780.542000 median_ratio=0.9963 paired_median_speedup=0.9978 repeats=1 batches=15
+  batch256_projected_scan_vs_small_guard: reference_us=72054.292000 analytical_us=1296.000000 median_ratio=55.5974 paired_median_speedup=55.4847 repeats=1 batches=15
+  batch256_small_scan_vs_small_guard: reference_us=1344.125000 analytical_us=1279.458000 median_ratio=1.0505 paired_median_speedup=1.0485 repeats=1 batches=15
+  full_fit: reference_us=558.340625 analytical_us=55.202075 median_ratio=10.1145 paired_median_speedup=10.1257 repeats=80 batches=15
+  donor_only: reference_us=515.111450 analytical_us=19.080200 median_ratio=26.9972 paired_median_speedup=27.0518 repeats=80 batches=15
+All fallback, reference, saved-result and numerical-optimality checks passed.
+synthetic N=1000 fallback=false max_effect_error=8.937e-15 donor_weight_diff=2.168e-19 time_weight_error=1.110e-16 donor_gap=3.123e-17 time_gap=2.082e-14
+  synthetic_full_fit: reference_us=1418.412500 analytical_us=127.225000 median_ratio=11.1489 paired_median_speedup=11.1456 repeats=10 batches=9
+synthetic N=10000 fallback=false max_effect_error=5.468e-15 donor_weight_diff=4.066e-20 time_weight_error=1.776e-15 donor_gap=8.728e-17 time_gap=3.290e-12
+  synthetic_full_fit: reference_us=15846.167000 analytical_us=1303.167000 median_ratio=12.1597 paired_median_speedup=12.1694 repeats=1 batches=9
+synthetic N=100000 fallback=false max_effect_error=1.847e-14 donor_weight_diff=1.016e-20 time_weight_error=6.883e-15 donor_gap=4.122e-16 time_gap=1.143e-10
+  synthetic_full_fit: reference_us=201669.083000 analytical_us=13179.583000 median_ratio=15.3016 paired_median_speedup=15.3496 repeats=1 batches=9

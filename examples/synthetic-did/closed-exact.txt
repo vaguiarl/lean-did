@@ -1,0 +1,131 @@
+Exact arithmetic verification of source panel in exact units of 2^-52.
+Q(sqrt(10)) unit ridge: 6sqrt(10)*sigma^2; pooled variance denominator 2N.
+POOL never; donors=309; treated=40
+  Exact donor simplex, strict positivity, original-intercept stationarity, and all gradient equalities: PASS
+  Exact time simplex/KKT and restricted-Gram positive definiteness: PASS; active dates=[2003, 2004, 2005]
+  pure time 2003: [-0.004839158153, -0.004839158152]; exact sign=-1
+    certified rational endpoints: -4839158153//1000000000000 ; -604894769//125000000000
+  time weight 2003: [0.014453684420, 0.014453684421]; exact sign=1
+    certified rational endpoints: 722684221//50000000000 ; 14453684421//1000000000000
+  pure time 2004: [-0.005522189139, -0.005522189138]; exact sign=-1
+    certified rational endpoints: -5522189139//1000000000000 ; -2761094569//500000000000
+  time weight 2004: [0.244701926443, 0.244701926444]; exact sign=1
+    certified rational endpoints: 244701926443//1000000000000 ; 61175481611//250000000000
+  pure time 2005: [-0.005118515426, -0.005118515425]; exact sign=-1
+    certified rational endpoints: -2559257713//500000000000 ; -204740617//40000000000
+  time weight 2005: [0.740844389135, 0.740844389136]; exact sign=1
+    certified rational endpoints: 148168877827//200000000000 ; 46302774321//62500000000
+  main SDID: [-0.005213257420, -0.005213257419]; exact sign=-1
+    certified rational endpoints: -260662871//50000000000 ; -5213257419//1000000000000
+  time regression alone: [-0.005213257420, -0.005213257419]; exact sign=-1
+    certified rational endpoints: -260662871//50000000000 ; -5213257419//1000000000000
+  SDID minus time regression: [0.000000000000, 0.000000000001]; exact sign=0
+    certified rational endpoints: 0//1 ; 1//1000000000000
+  Verified exact cancellation with both supports full.
+  Small-system prediction and signed boundary correction verified exactly.
+  footnote 3 time ridge: [-0.005213257420, -0.005213257419]; exact sign=-1
+    certified rational endpoints: -260662871//50000000000 ; -5213257419//1000000000000
+  Time ridge change approximately -1.3325e-18, certified absolute difference below 1e-12
+  free-time lower: [-0.005522189139, -0.005522189138]; exact sign=-1
+    certified rational endpoints: -5522189139//1000000000000 ; -2761094569//500000000000
+  free-time upper: [-0.004839158153, -0.004839158152]; exact sign=-1
+    certified rational endpoints: -4839158153//1000000000000 ; -604894769//125000000000
+  Rust sigma_squared    absolute difference approximately 1.805e-17; exact bound < 1e-10
+  Rust ridge            absolute difference approximately 3.789e-16; exact bound < 1e-10
+  Rust estimate         absolute difference approximately 5.619e-15; exact bound < 1e-10
+  Rust uniform_did      absolute difference approximately 2.450e-16; exact bound < 1e-10
+  Rust time_2003        absolute difference approximately 2.817e-14; exact bound < 1e-10
+  Rust time_2004        absolute difference approximately 1.161e-13; exact bound < 1e-10
+  Rust time_2005        absolute difference approximately 8.792e-14; exact bound < 1e-10
+  Rust free_time_lower  absolute difference approximately 3.557e-15; exact bound < 1e-10
+  Rust free_time_upper  absolute difference approximately 1.315e-15; exact bound < 1e-10
+  Every feasible time-weight contrast has sign -1: PASS (convex combination of three exactly signed vertices)
+POOL future2007; donors=131; treated=40
+  Exact donor simplex, strict positivity, original-intercept stationarity, and all gradient equalities: PASS
+  Exact time simplex/KKT and restricted-Gram positive definiteness: PASS; active dates=[2004, 2005]
+  pure time 2003: [0.022613546376, 0.022613546377]; exact sign=1
+    certified rational endpoints: 2826693297//125000000000 ; 22613546377//1000000000000
+  time weight 2003: [0.000000000000, 0.000000000001]; exact sign=0
+    certified rational endpoints: 0//1 ; 1//1000000000000
+  pure time 2004: [0.028774752634, 0.028774752635]; exact sign=1
+    certified rational endpoints: 14387376317//500000000000 ; 5754950527//200000000000
+  time weight 2004: [0.268209374338, 0.268209374339]; exact sign=1
+    certified rational endpoints: 134104687169//500000000000 ; 268209374339//1000000000000
+  pure time 2005: [0.026753802047, 0.026753802048]; exact sign=1
+    certified rational endpoints: 26753802047//1000000000000 ; 418028157//15625000000
+  time weight 2005: [0.731790625661, 0.731790625662]; exact sign=1
+    certified rational endpoints: 731790625661//1000000000000 ; 365895312831//500000000000
+  main SDID: [0.027295839940, 0.027295839941]; exact sign=1
+    certified rational endpoints: 1364791997//50000000000 ; 27295839941//1000000000000
+  time regression alone: [0.026485827086, 0.026485827087]; exact sign=1
+    certified rational endpoints: 13242913543//500000000000 ; 26485827087//1000000000000
+  SDID minus time regression: [0.000810012853, 0.000810012854]; exact sign=1
+    certified rational endpoints: 810012853//1000000000000 ; 405006427//500000000000
+  Small-system prediction and signed boundary correction verified exactly.
+  footnote 3 time ridge: [0.027295839940, 0.027295839941]; exact sign=1
+    certified rational endpoints: 1364791997//50000000000 ; 27295839941//1000000000000
+  Time ridge change approximately 7.9718e-16, certified absolute difference below 1e-12
+  free-time lower: [0.022613546376, 0.022613546377]; exact sign=1
+    certified rational endpoints: 2826693297//125000000000 ; 22613546377//1000000000000
+  free-time upper: [0.028774752634, 0.028774752635]; exact sign=1
+    certified rational endpoints: 14387376317//500000000000 ; 5754950527//200000000000
+  Rust sigma_squared    absolute difference approximately 3.885e-18; exact bound < 1e-10
+  Rust ridge            absolute difference approximately 9.455e-17; exact bound < 1e-10
+  Rust estimate         absolute difference approximately 1.021e-15; exact bound < 1e-10
+  Rust uniform_did      absolute difference approximately 2.701e-16; exact bound < 1e-10
+  Rust time_2003        absolute difference approximately 0.000e+00; exact bound < 1e-10
+  Rust time_2004        absolute difference approximately 3.124e-14; exact bound < 1e-10
+  Rust time_2005        absolute difference approximately 3.119e-14; exact bound < 1e-10
+  Rust free_time_lower  absolute difference approximately 2.575e-15; exact bound < 1e-10
+  Rust free_time_upper  absolute difference approximately 3.184e-15; exact bound < 1e-10
+  Every feasible time-weight contrast has sign 1: PASS (convex combination of three exactly signed vertices)
+POOL combined; donors=440; treated=40
+  Exact donor simplex, strict positivity, original-intercept stationarity, and all gradient equalities: PASS
+  Exact time simplex/KKT and restricted-Gram positive definiteness: PASS; active dates=[2003, 2004, 2005]
+  pure time 2003: [0.003886188137, 0.003886188138]; exact sign=1
+    certified rational endpoints: 3886188137//1000000000000 ; 1943094069//500000000000
+  time weight 2003: [0.010943271948, 0.010943271949]; exact sign=1
+    certified rational endpoints: 2735817987//250000000000 ; 10943271949//1000000000000
+  pure time 2004: [0.004038297987, 0.004038297988]; exact sign=1
+    certified rational endpoints: 4038297987//1000000000000 ; 1009574497//250000000000
+  time weight 2004: [0.249857242972, 0.249857242973]; exact sign=1
+    certified rational endpoints: 62464310743//250000000000 ; 249857242973//1000000000000
+  pure time 2005: [0.004160651751, 0.004160651752]; exact sign=1
+    certified rational endpoints: 4160651751//1000000000000 ; 520081469//125000000000
+  time weight 2005: [0.739199485079, 0.739199485080]; exact sign=1
+    certified rational endpoints: 739199485079//1000000000000 ; 18479987127//25000000000
+  main SDID: [0.004127077247, 0.004127077248]; exact sign=1
+    certified rational endpoints: 4127077247//1000000000000 ; 32242791//7812500000
+  time regression alone: [0.004127077247, 0.004127077248]; exact sign=1
+    certified rational endpoints: 4127077247//1000000000000 ; 32242791//7812500000
+  SDID minus time regression: [0.000000000000, 0.000000000001]; exact sign=0
+    certified rational endpoints: 0//1 ; 1//1000000000000
+  Verified exact cancellation with both supports full.
+  Small-system prediction and signed boundary correction verified exactly.
+  footnote 3 time ridge: [0.004127077247, 0.004127077248]; exact sign=1
+    certified rational endpoints: 4127077247//1000000000000 ; 32242791//7812500000
+  Time ridge change approximately -1.4967e-16, certified absolute difference below 1e-12
+  free-time lower: [0.003886188137, 0.003886188138]; exact sign=1
+    certified rational endpoints: 3886188137//1000000000000 ; 1943094069//500000000000
+  free-time upper: [0.004160651751, 0.004160651752]; exact sign=1
+    certified rational endpoints: 4160651751//1000000000000 ; 520081469//125000000000
+  Rust sigma_squared    absolute difference approximately 4.121e-17; exact bound < 1e-10
+  Rust ridge            absolute difference approximately 7.274e-16; exact bound < 1e-10
+  Rust estimate         absolute difference approximately 4.831e-15; exact bound < 1e-10
+  Rust uniform_did      absolute difference approximately 2.529e-16; exact bound < 1e-10
+  Rust time_2003        absolute difference approximately 9.103e-14; exact bound < 1e-10
+  Rust time_2004        absolute difference approximately 1.658e-14; exact bound < 1e-10
+  Rust time_2005        absolute difference approximately 1.077e-13; exact bound < 1e-10
+  Rust free_time_lower  absolute difference approximately 8.689e-15; exact bound < 1e-10
+  Rust free_time_upper  absolute difference approximately 3.641e-15; exact bound < 1e-10
+  Every feasible time-weight contrast has sign 1: PASS (convex combination of three exactly signed vertices)
+Common 2006 effect, unrestricted real potential outcomes, same drift tolerance
+  minimum tolerance for all fitted pools: [0.016254548679, 0.016254548680]; exact sign=1
+    certified rational endpoints: 16254548679//1000000000000 ; 406363717//25000000000
+  common effect at minimum tolerance: [0.011041291260, 0.011041291261]; exact sign=1
+    certified rational endpoints: 552064563//50000000000 ; 11041291261//1000000000000
+  minimum tolerance allowing arbitrary separate choices of time weights: [0.013726352264, 0.013726352265]; exact sign=1
+    certified rational endpoints: 1715794033//125000000000 ; 2745270453//200000000000
+  minimum tolerance valid for all pools and all time weights: [0.017148470886, 0.017148470887]; exact sign=1
+    certified rational endpoints: 8574235443//500000000000 ; 17148470887//1000000000000
+ALL EXACT CHECKS PASSED. Scope is the stored source outcomes. No sampling or causal validity claims.
